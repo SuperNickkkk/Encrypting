@@ -8,3 +8,14 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Node.js / Next.js
+.next/
+node_modules/
+*.log
+*.local
+
+# Environment variables
+.env
+.env.local
+.env.*.local

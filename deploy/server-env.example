@@ -1,0 +1,12 @@
+# 环境变量示例文件
+# 复制此文件到服务器 /opt/eng-typing/.env 并填入真实值
+
+# Supabase 配置
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+
+# OpenAI API（用于头像生成）
+OPENAI_API_KEY=sk-your-openai-key-here
+
+# 激活系统开关
+NEXT_PUBLIC_LICENSE_ENABLED=true

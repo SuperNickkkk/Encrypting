@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supabase 头像存储一键设置</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            margin-top: 25px;
+            font-size: 20px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button.secondary {
+            background: #6c757d;
+        }
+
+        button.secondary:hover {
+            background: #5a6268;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .log {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🚀 Supabase 头像存储一键设置</h1>
+            <p class="subtitle">自动验证和配置 Supabase Storage</p>
+
+            <div id="status-area"></div>
+
+            <div id="actions">
+                <button onclick="verifySetup()">🔍 验证当前配置</button>
+                <button onclick="showSetupSQL()">📋 显示设置 SQL</button>
+                <button class="secondary" onclick="openSupabase()">🔗 打开 Supabase Dashboard</button>
+            </div>
+
+            <div id="sql-area" class="hidden">
+                <h2>设置 SQL 脚本</h2>
+                <p>复制以下代码到 Supabase SQL Editor 执行：</p>
+                <button onclick="copySQL()" style="margin-bottom: 10px;">📋 复制 SQL</button>
+                <pre id="sql-code"></pre>
+            </div>
+
+            <div id="log-area" class="hidden">
+                <h2>运行日志</h2>
+                <div id="log" class="log"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📋 设置步骤</h2>
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <strong>验证 Supabase 连接</strong><br>
+                    点击"验证当前配置"按钮，检查 Supabase 是否可访问。
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <strong>创建 Storage Bucket</strong><br>
+                    如果验证失败，点击"显示设置 SQL"，复制到 Supabase SQL Editor 执行。
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <strong>设置访问权限</strong><br>
+                    SQL 脚本会自动创建所需的 RLS policies。
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <strong>重新验证</strong><br>
+                    执行 SQL 后，再次点击"验证当前配置"确认设置成功。
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <strong>测试上传</strong><br>
+                    在 onboarding 页面生成头像，检查是否成功上传到 Supabase Storage。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SUPABASE_URL = 'https://rirsxliydmstjqzgpkpk.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJpcnN4bGl5ZG1zdGpxemdwa3BrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEzMjA4NTcsImV4cCI6MjA4Njg5Njg1N30.nmVzIY3G-kHh_jeWGpeTDXM32RTW2RTUsHkBPCBzbCg';
+
+        const logEl = document.getElementById('log');
+        const statusArea = document.getElementById('status-area');
+
+        function log(msg, level = 'info') {
+            const time = new Date().toLocaleTimeString();
+            const icons = {
+                info: 'ℹ️',
+                success: '✅',
+                error: '❌',
+                warning: '⚠️'
+            };
+            logEl.innerHTML += `[${time}] ${icons[level]} ${msg}\n`;
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        function showStatus(msg, type) {
+            statusArea.innerHTML = `<div class="status ${type}">${msg}</div>`;
+        }
+
+        function clearLog() {
+            logEl.innerHTML = '';
+            document.getElementById('log-area').classList.remove('hidden');
+        }
+
+        async function verifySetup() {
+            clearLog();
+            log('开始验证 Supabase 配置...\n');
+
+            // 测试 1: 连接
+            log('测试 1: Supabase 连接');
+            try {
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/`, {
+                    headers: { 'apikey': SUPABASE_KEY },
+                });
+                if (response.ok) {
+                    log('✅ 连接成功\n', 'success');
+                } else {
+                    throw new Error('连接失败');
+                }
+            } catch (error) {
+                log('❌ 无法连接到 Supabase: ' + error.message, 'error');
+                showStatus('❌ Supabase 连接失败，请检查网络', 'error');
+                return;
+            }
+
+            // 测试 2: Buckets
+            log('测试 2: Storage Buckets');
+            try {
+                const response = await fetch(`${SUPABASE_URL}/storage/v1/bucket`, {
+                    headers: {
+                        'apikey': SUPABASE_KEY,
+                        'Authorization': `Bearer ${SUPABASE_KEY}`,
+                    },
+                });
+
+                if (response.ok) {
+                    const buckets = await response.json();
+                    log(`✅ 找到 ${buckets.length} 个 buckets`, 'success');
+
+                    let avatarsExists = false;
+                    buckets.forEach(b => {
+                        const isAvatars = b.id === 'avatars';
+                        if (isAvatars) avatarsExists = true;
+                        log(`  ${isAvatars ? '✅' : '  '} ${b.id} (${b.public ? 'public' : 'private'})`);
+                    });
+
+                    if (!avatarsExists) {
+                        log('\n⚠️  avatars bucket 不存在！', 'warning');
+                        log('请执行以下操作：', 'warning');
+                        log('1. 点击 "显示设置 SQL"', 'info');
+                        log('2. 复制 SQL 到 Supabase SQL Editor', 'info');
+                        log('3. 点击 "Run" 执行', 'info');
+                        showStatus('⚠️  avatars bucket 不存在，需要创建', 'warning');
+                        return;
+                    }
+
+                    log('\n✅ avatars bucket 已存在\n', 'success');
+                } else {
+                    log('❌ 无法访问 storage buckets\n', 'error');
+                    showStatus('❌ 无法访问 Storage，请检查权限', 'error');
+                    return;
+                }
+            } catch (error) {
+                log('❌ 检查 buckets 失败: ' + error.message, 'error');
+                showStatus('❌ Storage 检查失败', 'error');
+                return;
+            }
+
+            // 测试 3: 上传
+            log('测试 3: 上传测试文件');
+            const testData = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+            const blob = await fetch(testData).then(r => r.blob());
+
+            try {
+                const uploadResponse = await fetch(
+                    `${SUPABASE_URL}/storage/v1/object/avatars/test-verify.png`,
+                    {
+                        method: 'POST',
+                        headers: {
+                            'apikey': SUPABASE_KEY,
+                            'Authorization': `Bearer ${SUPABASE_KEY}`,
+                        },
+                        body: blob,
+                    }
+                );
+
+                if (uploadResponse.ok) {
+                    log('✅ 上传测试成功\n', 'success');
+
+                    // 清理
+                    log('清理测试文件...');
+                    await fetch(`${SUPABASE_URL}/storage/v1/object/avatars/test-verify.png`, {
+                        method: 'DELETE',
+                        headers: {
+                            'apikey': SUPABASE_KEY,
+                            'Authorization': `Bearer ${SUPABASE_KEY}`,
+                        },
+                    });
+                    log('✅ 测试文件已清理\n', 'success');
+                } else {
+                    const errorText = await uploadResponse.text();
+                    if (errorText.includes('policy') || errorText.includes('permission')) {
+                        log('❌ 上传失败: RLS policy 未设置', 'error');
+                        log('请在 Supabase SQL Editor 执行设置 SQL\n', 'warning');
+                        showStatus('❌ 上传权限未设置，请执行 SQL', 'warning');
+                        return;
+                    } else {
+                        log('❌ 上传失败: ' + errorText, 'error');
+                        showStatus('❌ 上传测试失败', 'error');
+                        return;
+                    }
+                }
+            } catch (error) {
+                log('❌ 上传测试失败: ' + error.message, 'error');
+                showStatus('❌ 上传测试失败', 'error');
+                return;
+            }
+
+            log('✅ 所有测试通过！', 'success');
+            showStatus('🎉 Supabase 配置完成！可以开始使用头像上传功能了', 'success');
+        }
+
+        function showSetupSQL() {
+            const sql = `-- ============================================
+-- Supabase 头像存储设置
+-- ============================================
+
+-- 1. 创建 avatars storage bucket
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM storage.buckets WHERE id = 'avatars'
+  ) THEN
+    INSERT INTO storage.buckets (id, name, public)
+    VALUES ('avatars', 'avatars', true);
+    RAISE NOTICE '✅ avatars bucket 已创建';
+  ELSE
+    UPDATE storage.buckets SET public = true WHERE id = 'avatars';
+    RAISE NOTICE '✅ avatars bucket 已更新为 public';
+  END IF;
+END $$;
+
+-- 2. 设置 RLS policies（允许公开上传和查看）
+DROP POLICY IF EXISTS "Allow public avatar uploads" ON storage.objects;
+DROP POLICY IF EXISTS "Allow public avatar viewing" ON storage.objects;
+
+CREATE POLICY "Allow public avatar uploads"
+ON storage.objects FOR INSERT
+TO anon, authenticated
+WITH CHECK (bucket_id = 'avatars');
+
+CREATE POLICY "Allow public avatar viewing"
+ON storage.objects FOR SELECT
+TO anon, authenticated
+USING (bucket_id = 'avatars');
+
+-- 3. 验证
+SELECT '✅ 设置完成！' as status;`;
+
+            document.getElementById('sql-code').textContent = sql;
+            document.getElementById('sql-area').classList.remove('hidden');
+        }
+
+        function copySQL() {
+            const sql = document.getElementById('sql-code').textContent;
+            navigator.clipboard.writeText(sql).then(() => {
+                alert('✅ SQL 已复制到剪贴板！');
+            });
+        }
+
+        function openSupabase() {
+            window.open('https://rirsxliydmstjqzgpkpk.supabase.co', '_blank');
+        }
+
+        // 页面加载时自动验证
+        window.addEventListener('load', () => {
+            showStatus('💡 点击 "验证当前配置" 开始检查', 'info');
+        });
+    </script>
+</body>
+</html>

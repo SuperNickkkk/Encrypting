@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supabase 自动设置</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 { color: #333; margin-bottom: 10px; font-size: 28px; }
+        .subtitle { color: #666; margin-bottom: 30px; }
+        .status {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .warning { background: #fff3cd; color: #856404; }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #5568d3; }
+        button.secondary { background: #6c757d; }
+        .sql-box {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Supabase 自动设置</h1>
+        <p class="subtitle">正在检查和配置...</p>
+
+        <div id="status" class="status">正在初始化...</div>
+
+        <div id="sqlSection" class="hidden">
+            <h2 style="margin-bottom: 10px;">📋 请执行以下 SQL</h2>
+            <p style="margin-bottom: 15px;">SQL 已自动复制，直接粘贴到 Supabase SQL Editor 即可</p>
+            <div class="sql-box" id="sqlCode"></div>
+            <button onclick="copySQL()">📋 复制 SQL</button>
+            <button class="secondary" onclick="openDashboard()">🔗 打开 Supabase Dashboard</button>
+            <button onclick="checkAgain()" style="margin-top: 20px;">✅ 执行完成后点击验证</button>
+        </div>
+    </div>
+
+    <script>
+        // 配置
+        const SUPABASE_URL = 'https://rirsxliydmstjqzgpkpk.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJpcnN4bGl5ZG1zdGpxemdwa3BrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEzMjA4NTcsImV4cCI6MjA4Njg5Njg1N30.nmVzIY3G-kHh_jeWGpeTDXM32RTW2RTUsHkBPCBzbCg';
+
+        const SQL = `-- Supabase 头像存储完整设置
+-- 执行此 SQL 即可完成所有配置
+
+-- 1. 创建 avatars bucket
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('avatars', 'avatars', true)
+ON CONFLICT (id) DO UPDATE SET public = true;
+
+-- 2. 删除旧 policies（如果存在）
+DROP POLICY IF EXISTS "Allow public avatar uploads" ON storage.objects;
+DROP POLICY IF EXISTS "Allow public avatar viewing" ON storage.objects;
+
+-- 3. 创建新 policies
+CREATE POLICY "Allow public avatar uploads"
+ON storage.objects FOR INSERT
+TO anon, authenticated
+WITH CHECK (bucket_id = 'avatars');
+
+CREATE POLICY "Allow public avatar viewing"
+ON storage.objects FOR SELECT
+TO anon, authenticated
+USING (bucket_id = 'avatars');
+
+-- 4. 验证
+SELECT '设置完成！' as status,
+       (SELECT COUNT(*) FROM storage.buckets WHERE id = 'avatars') as bucket_ok;`;
+
+        // 页面加载完成后执行
+        window.onload = function() {
+            setTimeout(checkSetup, 500);
+        };
+
+        async function checkSetup() {
+            const statusEl = document.getElementById('status');
+            const sqlSection = document.getElementById('sqlSection');
+            const sqlCodeEl = document.getElementById('sqlCode');
+
+            statusEl.textContent = '正在检查 Supabase Storage...';
+            statusEl.className = 'status';
+
+            try {
+                // 检查 bucket
+                const response = await fetch(SUPABASE_URL + '/storage/v1/bucket', {
+                    headers: {
+                        'apikey': SUPABASE_KEY,
+                        'Authorization': 'Bearer ' + SUPABASE_KEY,
+                    },
+                });
+
+                if (!response.ok) {
+                    throw new Error('无法连接到 Supabase');
+                }
+
+                const buckets = await response.json();
+                const hasAvatars = buckets.some(b => b.id === 'avatars');
+
+                if (hasAvatars) {
+                    // bucket 存在，测试上传
+                    statusEl.textContent = '✅ avatars bucket 已存在\n\n正在测试上传功能...';
+                    await testUpload(statusEl, sqlSection);
+                } else {
+                    // bucket 不存在，显示 SQL
+                    showManualSetup(statusEl, sqlSection, sqlCodeEl);
+                }
+            } catch (error) {
+                statusEl.className = 'status error';
+                statusEl.textContent = '❌ 错误: ' + error.message;
+            }
+        }
+
+        function showManualSetup(statusEl, sqlSection, sqlCodeEl) {
+            statusEl.className = 'status warning';
+            statusEl.textContent = '⚠️  avatars bucket 不存在\n\n正在准备自动设置...\n\n';
+
+            // 显示 SQL
+            sqlCodeEl.textContent = SQL;
+            sqlSection.classList.remove('hidden');
+
+            // 自动复制
+            navigator.clipboard.writeText(SQL).then(() => {
+                statusEl.textContent += '✅ SQL 已自动复制到剪贴板！\n';
+                statusEl.textContent += '\n📋 接下来的步骤：\n';
+                statusEl.textContent += '1. Supabase SQL Editor 将自动打开\n';
+                statusEl.textContent += '2. 按 Cmd+V (或 Ctrl+V) 粘贴 SQL\n';
+                statusEl.textContent += '3. 点击 "Run" 执行\n';
+                statusEl.textContent += '4. 返回此页面点击 "✅ 执行完成后点击验证"\n';
+            }).catch(() => {
+                statusEl.textContent += '\n⚠️ 请手动复制上面的 SQL\n';
+            });
+
+            // 自动打开 Dashboard
+            setTimeout(() => {
+                window.open('https://rirsxliydmstjqzgpkpk.supabase.co/sql', '_blank');
+            }, 1500);
+        }
+
+        async function testUpload(statusEl, sqlSection) {
+            try {
+                const testData = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+                const blob = await fetch(testData).then(r => r.blob());
+
+                const uploadResponse = await fetch(
+                    SUPABASE_URL + '/storage/v1/object/avatars/test-verify.png',
+                    {
+                        method: 'POST',
+                        headers: {
+                            'apikey': SUPABASE_KEY,
+                            'Authorization': 'Bearer ' + SUPABASE_KEY,
+                        },
+                        body: blob,
+                    }
+                );
+
+                if (uploadResponse.ok) {
+                    // 清理测试文件
+                    await fetch(SUPABASE_URL + '/storage/v1/object/avatars/test-verify.png', {
+                        method: 'DELETE',
+                        headers: {
+                            'apikey': SUPABASE_KEY,
+                            'Authorization': 'Bearer ' + SUPABASE_KEY,
+                        },
+                    });
+
+                    // 成功
+                    statusEl.className = 'status success';
+                    statusEl.textContent = '✅ avatars bucket 已存在\n📤 上传测试成功\n\n🎉 Supabase 设置完成！\n\n💡 现在可以开始使用头像上传功能了\n\n📝 快速测试：\n1. 访问 http://localhost:3000/english/onboarding\n2. 生成头像并完成引导\n3. 刷新页面验证头像恢复';
+
+                    sqlSection.classList.add('hidden');
+
+                    // 3秒后提示测试
+                    setTimeout(() => {
+                        if (confirm('🎉 设置完成！是否立即测试 onboarding 页面？')) {
+                            window.location.href = 'http://localhost:3000/english/onboarding';
+                        }
+                    }, 3000);
+
+                } else {
+                    const errorText = await uploadResponse.text();
+                    if (errorText.includes('policy') || errorText.includes('permission')) {
+                        statusEl.className = 'status warning';
+                        statusEl.textContent = '⚠️  Bucket 存在但权限未设置\n\n请执行 SQL 设置 policies\n\n点击下方按钮继续...';
+                        showManualSetup(statusEl, sqlSection, document.getElementById('sqlCode'));
+                    } else {
+                        statusEl.className = 'status error';
+                        statusEl.textContent = '❌ 上传失败: ' + errorText;
+                    }
+                }
+            } catch (error) {
+                statusEl.className = 'status error';
+                statusEl.textContent = '❌ 测试失败: ' + error.message;
+            }
+        }
+
+        async function checkAgain() {
+            const statusEl = document.getElementById('status');
+            const sqlSection = document.getElementById('sqlSection');
+
+            statusEl.className = 'status';
+            statusEl.textContent = '🔄 正在验证设置...';
+            sqlSection.classList.add('hidden');
+
+            await new Promise(r => setTimeout(r, 2000));
+            await checkSetup();
+        }
+
+        function copySQL() {
+            navigator.clipboard.writeText(SQL).then(() => {
+                alert('✅ SQL 已复制到剪贴板！');
+            });
+        }
+
+        function openDashboard() {
+            window.open('https://rirsxliydmstjqzgpkpk.supabase.co/sql', '_blank');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supabase 一键设置</title>
+</head>
+<body>
+    <script>
+        const SUPABASE_URL = 'https://rirsxliydmstjqzgpkpk.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJpcnN4bGl5ZG1zdGpxemdwa3BrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEzMjA4NTcsImV4cCI6MjA4Njg5Njg1N30.nmVzIY3G-kHh_jeWGpeTDXM32RTW2RTUsHkBPCBzbCg';
+
+        async function autoSetup() {
+            console.log('🚀 开始自动设置 Supabase...\n');
+
+            // 检查 bucket
+            console.log('📋 检查 Storage...');
+            const bucketsResponse = await fetch(`${SUPABASE_URL}/storage/v1/bucket`, {
+                headers: {
+                    'apikey': SUPABASE_KEY,
+                    'Authorization': `Bearer ${SUPABASE_KEY}`,
+                },
+            });
+
+            if (bucketsResponse.ok) {
+                const buckets = await bucketsResponse.json();
+                console.log(`找到 ${buckets.length} 个 buckets`);
+
+                const hasAvatars = buckets.some(b => b.id === 'avatars');
+                if (hasAvatars) {
+                    console.log('✅ avatars bucket 已存在');
+                } else {
+                    console.log('⚠️  需要创建 avatars bucket');
+                    console.log('正在打开 Supabase Dashboard...\n');
+
+                    // 自动打开并提示
+                    window.open('https://rirsxliydmstjqzgpkpk.supabase.co', '_blank');
+
+                    console.log('========================================');
+                    console.log('请在 Supabase SQL Editor 执行以下 SQL:\n');
+                    console.log(`-- 1. 创建 bucket
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('avatars', 'avatars', true);
+
+-- 2. 创建 policies
+CREATE POLICY "Allow public avatar uploads"
+ON storage.objects FOR INSERT
+TO anon, authenticated
+WITH CHECK (bucket_id = 'avatars');
+
+CREATE POLICY "Allow public avatar viewing"
+ON storage.objects FOR SELECT
+TO anon, authenticated
+USING (bucket_id = 'avatars');
+`);
+                    console.log('========================================\n');
+
+                    // 自动复制到剪贴板
+                    const sql = `INSERT INTO storage.buckets (id, name, public)
+VALUES ('avatars', 'avatars', true);
+
+CREATE POLICY "Allow public avatar uploads"
+ON storage.objects FOR INSERT
+TO anon, authenticated
+WITH CHECK (bucket_id = 'avatars');
+
+CREATE POLICY "Allow public avatar viewing"
+ON storage.objects FOR SELECT
+TO anon, authenticated
+USING (bucket_id = 'avatars');`;
+
+                    try {
+                        await navigator.clipboard.writeText(sql);
+                        console.log('✅ SQL 已自动复制到剪贴板！');
+                        console.log('✅ 只需在 SQL Editor 粘贴并运行即可\n');
+                    } catch (e) {
+                        console.log('⚠️  请手动复制上面的 SQL\n');
+                    }
+
+                    console.log('执行完成后，刷新此页面继续验证...\n');
+
+                    // 30秒后自动验证
+                    setTimeout(() => {
+                        console.log('🔄 重新验证设置...\n');
+                        verifyAndTest();
+                    }, 30000);
+
+                    return;
+                }
+            }
+
+            await verifyAndTest();
+        }
+
+        async function verifyAndTest() {
+            // 测试上传
+            console.log('📤 测试上传功能...');
+            const testData = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+
+            try {
+                const blob = await fetch(testData).then(r => r.blob());
+
+                const uploadResponse = await fetch(
+                    `${SUPABASE_URL}/storage/v1/object/avatars/auto-test.png`,
+                    {
+                        method: 'POST',
+                        headers: {
+                            'apikey': SUPABASE_KEY,
+                            'Authorization': `Bearer ${SUPABASE_KEY}`,
+                        },
+                        body: blob,
+                    }
+                );
+
+                if (uploadResponse.ok) {
+                    console.log('✅ 上传测试成功！');
+
+                    // 清理
+                    await fetch(`${SUPABASE_URL}/storage/v1/object/avatars/auto-test.png`, {
+                        method: 'DELETE',
+                        headers: {
+                            'apikey': SUPABASE_KEY,
+                            'Authorization': `Bearer ${SUPABASE_KEY}`,
+                        },
+                    });
+
+                    console.log('✅ 测试文件已清理');
+                    console.log('\n🎉 Supabase 设置完成！\n');
+                    console.log('✅ Bucket 已创建');
+                    console.log('✅ 上传功能正常');
+                    console.log('\n💡 现在可以开始使用头像上传功能了！');
+
+                    console.log('\n📝 测试步骤:');
+                    console.log('1. 访问 /english/onboarding');
+                    console.log('2. 生成头像并完成引导');
+                    console.log('3. 刷新页面验证头像恢复');
+
+                    alert('✅ Supabase 设置完成！所有功能正常。\n\n现在可以开始使用头像上传功能了！');
+                } else {
+                    const errorText = await uploadResponse.text();
+                    if (errorText.includes('policy')) {
+                        console.log('❌ 上传失败: Policies 未设置');
+                        console.log('请确保 SQL 中包含 CREATE POLICY 语句');
+                    } else {
+                        console.log('❌ 上传失败:', errorText);
+                    }
+                }
+            } catch (error) {
+                console.log('❌ 测试失败:', error.message);
+            }
+        }
+
+        // 页面加载时自动运行
+        window.addEventListener('load', () => {
+            console.log('%c🚀 Supabase 自动设置脚本', 'font-size: 20px; font-weight: bold; color: #667eea;');
+            console.log('%c正在执行自动设置...\n', 'font-size: 14px;');
+            autoSetup();
+        });
+    </script>
+</body>
+</html>

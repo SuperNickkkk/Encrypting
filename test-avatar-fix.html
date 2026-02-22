@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndexedDB 头像测试</title>
+    <style>
+        body {
+            font-family: 'SF Mono', Monaco, monospace;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            color: #00ff00;
+        }
+        h1 { color: #00ff00; }
+        h2 { color: #00ffff; border-bottom: 1px solid #00ffff; padding-bottom: 5px; }
+        button {
+            background: #00ff00;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background: #00ffff; }
+        button:disabled { background: #666; cursor: not-allowed; }
+        .log {
+            background: #000;
+            border: 1px solid #00ff00;
+            padding: 15px;
+            margin: 10px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 12px;
+            white-space: pre-wrap;
+        }
+        .avatar-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .avatar-item {
+            background: #333;
+            border: 2px solid #00ff00;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+        .avatar-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        .avatar-item .info {
+            font-size: 11px;
+            margin-top: 5px;
+            color: #00ffff;
+        }
+        .stats {
+            background: #333;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 IndexedDB 头像存储测试</h1>
+
+    <div class="stats" id="stats">
+        <strong>📊 统计信息：</strong>
+        <span id="dbStats">加载中...</span>
+    </div>
+
+    <div class="avatar-list" id="avatarList"></div>
+
+    <h2>🎮 操作</h2>
+    <button onclick="saveTestAvatar()">💾 保存测试头像</button>
+    <button onclick="loadAvatars()">📥 加载头像</button>
+    <button onclick="clearAvatars()">🗑️ 清空所有</button>
+    <button onclick="deleteDatabase()" style="background: #ff4444; color: white;">⚠️ 删除数据库并重建</button>
+    <button onclick="location.reload()">🔄 刷新页面</button>
+    <button onclick="checkDBState()">🔍 检查数据库状态</button>
+
+    <h2>📋 日志</h2>
+    <div class="log" id="log"></div>
+
+    <script>
+        const DB_NAME = 'EngTypingDB';
+        const DB_VERSION = 2;
+        const TEMP_STORE_NAME = 'temp_avatars';
+        let db = null; // 保存数据库连接
+        const logEl = document.getElementById('log');
+        const statsEl = document.getElementById('dbStats');
+        const listEl = document.getElementById('avatarList');
+
+        function log(msg, level = 'info') {
+            const time = new Date().toLocaleTimeString();
+            const color = level === 'error' ? '#ff0000' : level === 'warn' ? '#ffaa00' : '#00ff00';
+            logEl.innerHTML += `<div style="color: ${color}">[${time}] ${msg}</div>`;
+            logEl.scrollTop = logEl.scrollHeight;
+            console.log(`[${level}]`, msg);
+        }
+
+        async function initDB() {
+            return new Promise((resolve, reject) => {
+                log(`🔍 尝试打开数据库 ${DB_NAME} 版本 ${DB_VERSION}...`);
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+                request.onerror = () => {
+                    log('❌ 数据库打开失败: ' + request.error, 'error');
+                    reject(request.error);
+                };
+
+                request.onsuccess = () => {
+                    const db = request.result;
+                    log(`✅ 数据库连接成功 (版本: ${db.version})`);
+                    log(`📋 当前 stores: ${Array.from(db.objectStoreNames).join(', ') || '(无)'}`);
+
+                    // 检查 temp_avatars 是否存在
+                    if (!db.objectStoreNames.contains(TEMP_STORE_NAME)) {
+                        log(`⚠️ 警告: ${TEMP_STORE_NAME} store 不存在！`, 'warn');
+                        log('💡 请点击 "⚠️ 删除数据库并重建" 按钮', 'warn');
+                    }
+
+                    resolve(db);
+                };
+
+                request.onupgradeneeded = (event) => {
+                    const db = event.target.result;
+                    const oldVersion = event.oldVersion;
+                    log(`🔄 数据库升级触发: ${oldVersion} → ${DB_VERSION}`);
+
+                    // 创建临时头像 store
+                    if (!db.objectStoreNames.contains(TEMP_STORE_NAME)) {
+                        log(`📝 创建 ${TEMP_STORE_NAME} store...`);
+                        const tempStore = db.createObjectStore(TEMP_STORE_NAME, { keyPath: 'key' });
+                        tempStore.createIndex('timestamp', 'timestamp', { unique: false });
+                        tempStore.createIndex('index', 'index', { unique: false });
+                        log('✅ temp_avatars store 创建成功');
+                    } else {
+                        log(`ℹ️ ${TEMP_STORE_NAME} store 已存在，跳过创建`);
+                    }
+
+                    log('📋 升级后的 stores: ' + Array.from(db.objectStoreNames).join(', '));
+                };
+
+                request.blocked = () => {
+                    log('⚠️ 数据库打开被阻塞（可能有其他连接）', 'warn');
+                };
+            });
+        }
+
+        async function saveTestAvatar() {
+            try {
+                const db = await initDB();
+
+                // 生成测试头像（1x1 红色像素 PNG）
+                const testAvatar = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+
+                // 获取当前数量
+                const count = await getCount();
+                const index = count;
+
+                const transaction = db.transaction([TEMP_STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(TEMP_STORE_NAME);
+
+                const key = `onboarding_temp_${Date.now()}_${index}`;
+                const record = {
+                    key,
+                    avatar: testAvatar,
+                    timestamp: Date.now(),
+                    index,
+                    features: { gender: 'male', age: 6 },
+                    style: 'zootopia-cute'
+                };
+
+                const request = store.put(record);
+
+                request.onsuccess = () => {
+                    log(`✅ 头像 #${index} 保存成功 (${(testAvatar.length / 1024).toFixed(1)} KB)`);
+                    db.close();
+                    updateStats();
+                    loadAvatars();
+                };
+
+                request.onerror = () => {
+                    log('❌ 保存失败: ' + request.error, 'error');
+                    db.close();
+                };
+            } catch (error) {
+                log('❌ 保存头像失败: ' + error, 'error');
+            }
+        }
+
+        async function loadAvatars() {
+            try {
+                const db = await initDB();
+                const transaction = db.transaction([TEMP_STORE_NAME], 'readonly');
+                const store = transaction.objectStore(TEMP_STORE_NAME);
+                const request = store.getAll();
+
+                request.onsuccess = () => {
+                    const records = request.result.sort((a, b) => a.index - b.index);
+                    log(`📦 加载了 ${records.length} 个头像`);
+                    db.close();
+                    displayAvatars(records);
+                };
+
+                request.onerror = () => {
+                    log('❌ 加载失败: ' + request.error, 'error');
+                    db.close();
+                };
+            } catch (error) {
+                log('❌ 加载头像失败: ' + error, 'error');
+            }
+        }
+
+        async function clearAvatars() {
+            if (!confirm('确定要清空所有头像吗？')) return;
+
+            try {
+                const db = await initDB();
+                const transaction = db.transaction([TEMP_STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(TEMP_STORE_NAME);
+                const request = store.clear();
+
+                request.onsuccess = () => {
+                    log('🧹 所有头像已清空');
+                    db.close();
+                    updateStats();
+                    displayAvatars([]);
+                };
+
+                request.onerror = () => {
+                    log('❌ 清空失败: ' + request.error, 'error');
+                    db.close();
+                };
+            } catch (error) {
+                log('❌ 清空头像失败: ' + error, 'error');
+            }
+        }
+
+        async function deleteDatabase() {
+            if (!confirm('⚠️ 确定要删除整个数据库吗？所有数据将丢失！')) return;
+
+            try {
+                log('🗑️ 正在删除数据库...');
+                const req = indexedDB.deleteDatabase(DB_NAME);
+
+                req.onsuccess = () => {
+                    log('✅ 数据库已删除');
+                    log('🔄 页面将在 2 秒后刷新以重建数据库...');
+                    setTimeout(() => location.reload(), 2000);
+                };
+
+                req.onerror = () => {
+                    log('❌ 删除数据库失败: ' + req.error, 'error');
+                };
+
+                req.blocked = () => {
+                    log('⚠️ 删除被阻塞（请关闭其他标签页）', 'warn');
+                };
+            } catch (error) {
+                log('❌ 删除数据库失败: ' + error, 'error');
+            }
+        }
+
+        async function checkDBState() {
+            log('🔍 检查数据库状态...');
+            try {
+                // 检查数据库是否存在
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onsuccess = () => {
+                    const db = req.result;
+                    log(`✅ 数据库存在，版本: ${db.version}`);
+                    log(`📋 Stores: ${Array.from(db.objectStoreNames).join(', ') || '(无)'}`);
+                    log(`❓ ${TEMP_STORE_NAME} 存在: ${db.objectStoreNames.contains(TEMP_STORE_NAME) ? '是 ✅' : '否 ❌'}`);
+                    db.close();
+                };
+                req.onerror = () => {
+                    log('❌ 数据库不存在或无法访问', 'error');
+                };
+            } catch (error) {
+                log('❌ 检查失败: ' + error, 'error');
+            }
+        }
+
+        async function getCount() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onsuccess = () => {
+                    const db = request.result;
+                    const transaction = db.transaction([TEMP_STORE_NAME], 'readonly');
+                    const store = transaction.objectStore(TEMP_STORE_NAME);
+                    const countReq = store.count();
+
+                    countReq.onsuccess = () => {
+                        db.close();
+                        resolve(countReq.result);
+                    };
+
+                    countReq.onerror = () => {
+                        db.close();
+                        reject(countReq.error);
+                    };
+                };
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function displayAvatars(records) {
+            if (records.length === 0) {
+                listEl.innerHTML = '<p style="color: #888; text-align: center; grid-column: 1/-1;">暂无头像</p>';
+                return;
+            }
+
+            listEl.innerHTML = records.map(r => `
+                <div class="avatar-item">
+                    <img src="${r.avatar}" alt="Avatar #${r.index}">
+                    <div class="info">
+                        <strong>#${r.index}</strong><br>
+                        ${(r.avatar.length / 1024).toFixed(1)} KB<br>
+                        ${new Date(r.timestamp).toLocaleTimeString()}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function updateStats() {
+            try {
+                const count = await getCount();
+                statsEl.innerHTML = `
+                    temp_avatars: <strong>${count}</strong> 个记录 |
+                    DB Version: <strong>${DB_VERSION}</strong>
+                `;
+            } catch (error) {
+                statsEl.innerHTML = `<span style="color: #ff0000">错误: ${error}</span>`;
+            }
+        }
+
+        // 页面加载时自动更新
+        window.addEventListener('load', async () => {
+            log('🚀 页面加载完成');
+
+            // 检查数据库状态
+            const checkReq = indexedDB.open(DB_NAME, DB_VERSION);
+            checkReq.onsuccess = () => {
+                const testDb = checkReq.result;
+                const storeNames = Array.from(testDb.objectStoreNames);
+                testDb.close();
+
+                log(`📊 当前数据库版本: ${DB_VERSION}`);
+                log(`📋 当前 stores: ${storeNames.length > 0 ? storeNames.join(', ') : '(无)'}`);
+
+                // 检查是否有 stores，如果没有或缺少 temp_avatars，重建数据库
+                if (storeNames.length === 0 || !storeNames.includes(TEMP_STORE_NAME)) {
+                    log('⚠️ 数据库损坏或缺少 temp_avatars store', 'warn');
+                    log('💡 需要删除并重建数据库', 'warn');
+                    log('🔄 2秒后自动重建...', 'warn');
+
+                    setTimeout(() => {
+                        log('🗑️ 正在删除损坏的数据库...');
+                        const deleteReq = indexedDB.deleteDatabase(DB_NAME);
+                        deleteReq.onsuccess = () => {
+                            log('✅ 损坏的数据库已删除');
+                            log('🔄 页面将自动刷新以创建新数据库...');
+                            setTimeout(() => location.reload(), 1000);
+                        };
+                        deleteReq.onerror = () => {
+                            log('❌ 删除失败: ' + deleteReq.error, 'error');
+                        };
+                        deleteReq.onblocked = () => {
+                            log('⚠️ 删除被阻塞，请关闭其他标签页', 'warn');
+                        };
+                    }, 2000);
+                } else {
+                    log('✅ 数据库正常，temp_avatars store 已存在');
+                    // 继续初始化
+                    updateStats().then(() => loadAvatars()).then(() => {
+                        log('✅ 初始化完成，请测试刷新功能');
+                        log('💡 提示：保存几个头像后刷新页面，数据应该会自动恢复');
+                    });
+                }
+            };
+            checkReq.onerror = () => {
+                log('ℹ️ 数据库不存在，将自动创建');
+                updateStats().then(() => loadAvatars()).then(() => {
+                    log('✅ 初始化完成，请测试刷新功能');
+                });
+            };
+        });
+    </script>
+</body>
+</html>
