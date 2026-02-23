@@ -48,8 +48,20 @@ WHERE conrelid::regclass IN ('word_progress', 'user_stats', 'app_settings', 'lic
 ORDER BY conrelid::regclass;
 
 -- 5. Sample data check
-SELECT 'users' AS table_name, COUNT(*) AS row_count, id::text AS sample_id FROM users LIMIT 1;
-SELECT 'word_progress' AS table_name, COUNT(*) AS row_count, user_id::text AS sample_user_id FROM word_progress LIMIT 1;
-SELECT 'user_stats' AS table_name, COUNT(*) AS row_count, user_id::text AS sample_user_id FROM user_stats LIMIT 1;
-SELECT 'app_settings' AS table_name, COUNT(*) AS row_count, user_id::text AS sample_user_id FROM app_settings LIMIT 1;
-SELECT 'licenses' AS table_name, COUNT(*) AS row_count, user_id::text AS sample_user_id FROM licenses LIMIT 1;
+-- Get row counts for each table
+SELECT 'users' AS table_name, COUNT(*) AS row_count FROM users
+UNION ALL
+SELECT 'word_progress' AS table_name, COUNT(*) AS row_count FROM word_progress
+UNION ALL
+SELECT 'user_stats' AS table_name, COUNT(*) AS row_count FROM user_stats
+UNION ALL
+SELECT 'app_settings' AS table_name, COUNT(*) AS row_count FROM app_settings
+UNION ALL
+SELECT 'licenses' AS table_name, COUNT(*) AS row_count FROM licenses;
+
+-- Get sample IDs from each table (limit 1 each)
+SELECT 'users' AS table_name, id::text AS sample_id FROM users LIMIT 1;
+SELECT 'word_progress' AS table_name, user_id::text AS sample_user_id FROM word_progress LIMIT 1;
+SELECT 'user_stats' AS table_name, user_id::text AS sample_user_id FROM user_stats LIMIT 1;
+SELECT 'app_settings' AS table_name, user_id::text AS sample_user_id FROM app_settings LIMIT 1;
+SELECT 'licenses' AS table_name, user_id::text AS sample_user_id FROM licenses LIMIT 1;

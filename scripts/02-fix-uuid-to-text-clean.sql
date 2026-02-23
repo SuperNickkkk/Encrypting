@@ -53,6 +53,7 @@ DROP POLICY IF EXISTS "Enable all for app_settings" ON app_settings;
 DROP POLICY IF EXISTS "用户可以查看自己的激活码" ON licenses;
 DROP POLICY IF EXISTS "用户可以插入激活码" ON licenses;
 DROP POLICY IF EXISTS "用户可以更新激活码" ON licenses;
+DROP POLICY IF EXISTS "用户可以查看自己的激活记录" ON licenses;
 DROP POLICY IF EXISTS "Users can view their own licenses" ON licenses;
 DROP POLICY IF EXISTS "Users can insert their own licenses" ON licenses;
 DROP POLICY IF EXISTS "Users can update their own licenses" ON licenses;
