@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test IndexedDB Clear</title>
+</head>
+<body>
+  <h1>IndexedDB Temp Avatar Clear Test</h1>
+  <button onclick="listAvatars()">List All Avatars</button>
+  <button onclick="clearAvatars()">Clear Temp Avatars</button>
+  <pre id="output"></pre>
+
+  <script>
+    const DB_NAME = 'EngTypingDB';
+    const DB_VERSION = 2;
+    const TEMP_STORE_NAME = 'temp_avatars';
+
+    function log(msg) {
+      document.getElementById('output').textContent += msg + '\n';
+    }
+
+    async function openDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function listAvatars() {
+      document.getElementById('output').textContent = '';
+      log('📋 Listing all temp avatars...\n');
+      
+      const db = await openDB();
+      const transaction = db.transaction([TEMP_STORE_NAME], 'readonly');
+      const store = transaction.objectStore(TEMP_STORE_NAME);
+      const request = store.openCursor();
+
+      let count = 0;
+      request.onsuccess = (event) => {
+        const cursor = event.target.result;
+        if (cursor) {
+          count++;
+          log(`${count}. Key: ${cursor.key}`);
+          cursor.continue();
+        } else {
+          log(`\n✅ Total: ${count} avatars`);
+        }
+      };
+    }
+
+    async function clearAvatars() {
+      document.getElementById('output').textContent = '';
+      log('🧹 Clearing temp avatars...\n');
+      
+      const db = await openDB();
+      const transaction = db.transaction([TEMP_STORE_NAME], 'readwrite');
+      const store = transaction.objectStore(TEMP_STORE_NAME);
+      const request = store.openCursor();
+
+      let deleted = 0;
+      let scanned = 0;
+      request.onsuccess = (event) => {
+        const cursor = event.target.result;
+        if (cursor) {
+          scanned++;
+          const key = cursor.key;
+          log(`🔍 Scanning: ${key}`);
+          if (key.startsWith('onboarding_temp_')) {
+            log(`   🗑️  Deleting: ${key}`);
+            cursor.delete();
+            deleted++;
+          }
+          cursor.continue();
+        } else {
+          log(`\n✅ Scanned ${scanned} records, deleted ${deleted} avatars`);
+        }
+      };
+    }
+  </script>
+</body>
+</html>

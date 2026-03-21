@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>数据文件测试</title>
+  <style>
+    body { font-family: monospace; padding: 20px; }
+    .test { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+    .pass { background: #d4edda; }
+    .fail { background: #f8d7da; }
+  </style>
+</head>
+<body>
+  <h1>数据文件可访问性测试</h1>
+  <div id="results"></div>
+
+  <script>
+    const tests = [
+      { url: '/data/categories.json', name: 'categories.json (无 basePath)' },
+      { url: '/english/data/categories.json', name: 'categories.json (带 /english)' },
+      { url: '/data/words.json', name: 'words.json (无 basePath)' },
+      { url: '/english/data/words.json', name: 'words.json (带 /english)' },
+    ];
+
+    async function runTests() {
+      const results = document.getElementById('results');
+
+      for (const test of tests) {
+        try {
+          const response = await fetch(test.url);
+          const status = response.ok ? '✅ PASS' : `❌ FAIL (${response.status})`;
+          const className = response.ok ? 'pass' : 'fail';
+
+          const div = document.createElement('div');
+          div.className = `test ${className}`;
+          div.innerHTML = `<strong>${test.name}</strong>: ${status}`;
+          results.appendChild(div);
+
+          if (response.ok) {
+            const data = await response.json();
+            div.innerHTML += `<br><small>数据条目: ${data.length} 项</small>`;
+          }
+        } catch (error) {
+          const div = document.createElement('div');
+          div.className = 'test fail';
+          div.innerHTML = `<strong>${test.name}</strong>: ❌ ERROR - ${error.message}`;
+          results.appendChild(div);
+        }
+      }
+    }
+
+    runTests();
+  </script>
+</body>
+</html>

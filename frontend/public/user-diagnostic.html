@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户状态诊断</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: monospace; padding: 20px; background: #f5f5f5; }
+    .container { max-width: 1000px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+    h1 { margin-bottom: 20px; }
+    .section { margin-bottom: 30px; padding: 15px; border: 1px solid #ddd; border-radius: 4px; }
+    .section h2 { font-size: 16px; margin-bottom: 10px; color: #333; }
+    .status { padding: 10px; margin: 5px 0; border-radius: 4px; }
+    .status.ok { background: #d4edda; color: #155724; }
+    .status.error { background: #f8d7da; color: #721c24; }
+    .status.warn { background: #fff3cd; color: #856404; }
+    pre { background: #f8f9fa; padding: 10px; border-radius: 4px; overflow-x: auto; }
+    button { padding: 10px 20px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; background: #007AFF; color: white; }
+    button:hover { background: #0051D5; }
+    .json-display { font-size: 12px; max-height: 300px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 用户数据状态诊断</h1>
+
+    <div class="section">
+      <h2>1. 检查 User Store 状态</h2>
+      <div id="user-store-status"></div>
+    </div>
+
+    <div class="section">
+      <h2>2. 检查 Progress Store 状态</h2>
+      <div id="progress-store-status"></div>
+    </div>
+
+    <div class="section">
+      <h2>3. 数据一致性检查</h2>
+      <div id="consistency-check"></div>
+    </div>
+
+    <div class="section">
+      <h2>4. 操作</h2>
+      <button onclick="refreshDiagnostics()">🔄 刷新诊断</button>
+      <button onclick="fixUserId()">🔧 修复 currentUserId</button>
+      <button onclick="clearAll()">❌ 清除所有数据</button>
+    </div>
+  </div>
+
+  <script>
+    async function refreshDiagnostics() {
+      console.log('🔍 开始诊断...');
+
+      // 1. 检查 User Store
+      const userStoreData = localStorage.getItem('eng-typing-users');
+      const userStoreStatus = document.getElementById('user-store-status');
+
+      if (userStoreData) {
+        try {
+          const userData = JSON.parse(userStoreData);
+          const currentUser = userData.state?.currentUser;
+
+          userStoreStatus.innerHTML = `
+            <div class="status ok">✅ User Store 存在</div>
+            <div class="status ${currentUser ? 'ok' : 'error'}">
+              ${currentUser ? `✅ 当前用户: ${currentUser.username} (${currentUser.id})` : '❌ 无当前用户'}
+            </div>
+            <div class="status ${userData.state?.users?.length > 0 ? 'ok' : 'error'}">
+              👥 总用户数: ${userData.state?.users?.length || 0}
+            </div>
+            <details>
+              <summary>完整数据</summary>
+              <pre class="json-display">${JSON.stringify(userData, null, 2)}</pre>
+            </details>
+          `;
+        } catch (err) {
+          userStoreStatus.innerHTML = `<div class="status error">❌ 解析失败: ${err.message}</div>`;
+        }
+      } else {
+        userStoreStatus.innerHTML = `<div class="status error">❌ User Store 不存在</div>`;
+      }
+
+      // 2. 检查 Progress Store
+      const progressStoreData = localStorage.getItem('eng-typing-progress');
+      const progressStoreStatus = document.getElementById('progress-store-status');
+
+      if (progressStoreData) {
+        try {
+          const progressData = JSON.parse(progressStoreData);
+          const currentUserId = progressData.state?.currentUserId;
+          const progressByUser = progressData.state?.progressByUser || {};
+
+          progressStoreStatus.innerHTML = `
+            <div class="status ok">✅ Progress Store 存在</div>
+            <div class="status ${currentUserId ? 'ok' : 'error'}">
+              ${currentUserId ? `✅ currentUserId: ${currentUserId}` : '❌ currentUserId: null'}
+            </div>
+            <div class="status ${Object.keys(progressByUser).length > 0 ? 'ok' : 'warn'}">
+              📊 缓存用户数: ${Object.keys(progressByUser).length}
+            </div>
+            <details>
+              <summary>完整数据</summary>
+              <pre class="json-display">${JSON.stringify(progressData, null, 2)}</pre>
+            </details>
+          `;
+        } catch (err) {
+          progressStoreStatus.innerHTML = `<div class="status error">❌ 解析失败: ${err.message}</div>`;
+        }
+      } else {
+        progressStoreStatus.innerHTML = `<div class="status error">❌ Progress Store 不存在</div>`;
+      }
+
+      // 3. 一致性检查
+      const consistencyCheck = document.getElementById('consistency-check');
+      try {
+        const userData = JSON.parse(userStoreData);
+        const progressData = JSON.parse(progressStoreData);
+
+        const userStoreUserId = userData.state?.currentUser?.id;
+        const progressStoreUserId = progressData.state?.currentUserId;
+
+        let issues = [];
+
+        if (!userStoreUserId && !progressStoreUserId) {
+          issues.push('⚠️ 两个 Store 都没有当前用户（可能未登录）');
+        } else if (userStoreUserId !== progressStoreUserId) {
+          issues.push(`❌ currentUserId 不匹配:
+            <br> User Store: ${userStoreUserId || 'null'}
+            <br> Progress Store: ${progressStoreUserId || 'null'}`);
+        }
+
+        if (userStoreUserId && !progressData.state?.progressByUser?.[userStoreUserId]) {
+          issues.push(`❌ 用户 ${userStoreUserId} 在 Progress Store 中没有进度数据`);
+        }
+
+        if (issues.length === 0) {
+          consistencyCheck.innerHTML = `<div class="status ok">✅ 所有检查通过，数据一致</div>`;
+        } else {
+          consistencyCheck.innerHTML = issues.map(i => `<div class="status error">${i}</div>`).join('');
+        }
+      } catch (err) {
+        consistencyCheck.innerHTML = `<div class="status error">❌ 检查失败: ${err.message}</div>`;
+      }
+    }
+
+    async function fixUserId() {
+      const userStoreData = localStorage.getItem('eng-typing-users');
+      const progressStoreData = localStorage.getItem('eng-typing-progress');
+
+      if (!userStoreData || !progressStoreData) {
+        alert('❌ Store 数据缺失');
+        return;
+      }
+
+      try {
+        const userData = JSON.parse(userStoreData);
+        const progressData = JSON.parse(progressStoreData);
+
+        const currentUserId = userData.state?.currentUser?.id;
+
+        if (!currentUserId) {
+          alert('❌ User Store 中没有当前用户');
+          return;
+        }
+
+        // 更新 Progress Store 的 currentUserId
+        progressData.state.currentUserId = currentUserId;
+
+        // 确保用户有进度数据
+        if (!progressData.state.progressByUser) {
+          progressData.state.progressByUser = {};
+        }
+
+        if (!progressData.state.progressByUser[currentUserId]) {
+          progressData.state.progressByUser[currentUserId] = {
+            words: [],
+            userStats: {
+              totalWords: 0,
+              masteredWords: 0,
+              practicedToday: 0,
+              streakDays: 0,
+              totalStars: 0,
+              lastStudyDate: null
+            },
+            settings: {
+              soundEnabled: true,
+              autoPlayAudio: true,
+              dailyGoal: 10,
+              language: 'zh'
+            },
+            currentCategoryId: null,
+            masteredWordsCache: null,
+            lastCacheUpdate: null,
+            lastUpdated: Date.now()
+          };
+        }
+
+        // 保存回 localStorage
+        localStorage.setItem('eng-typing-progress', JSON.stringify(progressData));
+
+        alert(`✅ 已修复！currentUserId 设置为: ${currentUserId}`);
+        refreshDiagnostics();
+      } catch (err) {
+        alert(`❌ 修复失败: ${err.message}`);
+      }
+    }
+
+    function clearAll() {
+      if (confirm('⚠️ 确定要清除所有数据吗？这将删除所有用户和进度！')) {
+        localStorage.removeItem('eng-typing-users');
+        localStorage.removeItem('eng-typing-progress');
+        localStorage.removeItem('eng-typing-session');
+        alert('✅ 已清除所有数据，页面将刷新');
+        location.reload();
+      }
+    }
+
+    // 页面加载时自动运行诊断
+    refreshDiagnostics();
+  </script>
+</body>
+</html>

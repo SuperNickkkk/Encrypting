@@ -1,0 +1,100 @@
+[
+  {
+    "icon": "🐾",
+    "color": "bg-green-500",
+    "id": "animals",
+    "name": "【动物类】",
+    "wordCount": 8
+  },
+  {
+    "icon": "📚",
+    "color": "bg-blue-500",
+    "id": "study",
+    "name": "【学习类】",
+    "wordCount": 27
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "category_2",
+    "name": "【数字 / 交通工具类】",
+    "wordCount": 19
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "category_3",
+    "name": "【家庭 / 身份类】",
+    "wordCount": 21
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "category_4",
+    "name": "【地点 / 自然类】",
+    "wordCount": 33
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "category_5",
+    "name": "【方向类】",
+    "wordCount": 6
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "category_6",
+    "name": "【时间 / 季节 / 月份类】",
+    "wordCount": 28
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "category_7",
+    "name": "【天气类】",
+    "wordCount": 3
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "category_8",
+    "name": "【运动 / 娱乐类】",
+    "wordCount": 10
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "category_9",
+    "name": "【身体部位类】",
+    "wordCount": 4
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "category_10",
+    "name": "【家居 / 日常用品类】",
+    "wordCount": 38
+  },
+  {
+    "icon": "🍎",
+    "color": "bg-red-500",
+    "id": "food",
+    "name": "【食物类】",
+    "wordCount": 20
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "category_12",
+    "name": "【感官类】",
+    "wordCount": 2
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "category_13",
+    "name": "【其他】",
+    "wordCount": 26
+  }
+]

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>头像 API 诊断工具</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1 { color: #333; }
+    .section {
+      background: #f5f5f5;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+    .status {
+      padding: 10px 15px;
+      margin: 10px 0;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    .status.success { background: #d4edda; color: #155724; }
+    .status.error { background: #f8d7da; color: #721c24; }
+    .status.warning { background: #fff3cd; color: #856404; }
+    .status.info { background: #d1ecf1; color: #0c5460; }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 5px;
+    }
+    button:hover { background: #0056b3; }
+    button:disabled { background: #ccc; cursor: not-allowed; }
+    pre {
+      background: #fff;
+      padding: 15px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 12px;
+    }
+    .config-box {
+      background: white;
+      padding: 15px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    .suggestions {
+      background: #e7f3ff;
+      padding: 15px;
+      margin: 15px 0;
+      border-left: 4px solid #007bff;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔍 头像生成 API 诊断工具</h1>
+
+  <div class="section">
+    <h2>📋 当前配置</h2>
+    <div class="config-box">
+      <strong>API Base URL:</strong>
+      <input type="text" id="apiBaseUrl" value="https://api.chatanywhere.tech/v1">
+      <strong>API Key:</strong>
+      <input type="text" id="apiKey" value="sk-fBg4CaWMVkd1pLQnKbvoBIfkQlVVBOMV6TEzZ27Rk6YgBcSL">
+    </div>
+    <button onclick="testConnection()">🔌 测试连接</button>
+    <button onclick="testGeneration()">🎨 测试生成</button>
+    <button onclick="testDifferentModels()">🔄 测试不同模型</button>
+  </div>
+
+  <div id="results"></div>
+
+  <div class="section">
+    <h2>❓ 问题分析</h2>
+    <div class="status error">
+      <strong>检测到的错误：</strong>
+      <pre>503 Service Unavailable
+"模型无返回结果，可能是内容违规、输入过长、输入格式有误或负载较高，请检查后再试。"</pre>
+    </div>
+
+    <div class="suggestions">
+      <h3>🔧 可能的原因和解决方案：</h3>
+      <ol>
+        <li><strong>API 密钥失效或配额用完</strong>
+          <ul>
+            <li>访问 <a href="https://chatanywhere.tech" target="_blank">chatanywhere.tech</a> 检查账户状态</li>
+            <li>查看剩余配额和使用量</li>
+            <li>如需要，充值或升级套餐</li>
+          </ul>
+        </li>
+        <li><strong>服务过载</strong>
+          <ul>
+            <li>503 错误通常表示服务器过载</li>
+            <li>等待几分钟后重试</li>
+            <li>或切换到官方 OpenAI API（更稳定）</li>
+          </ul>
+        </li>
+        <li><strong>模型不可用</strong>
+          <ul>
+            <li>chatanywhere.tech 可能不支持 gpt-image-1-mini 模型</li>
+            <li>尝试使用 dall-e-3 或 dall-e-2</li>
+          </ul>
+        </li>
+        <li><strong>网络问题（如果你在中国）</strong>
+          <ul>
+            <li>确保代理已开启</li>
+            <li>检查防火墙设置</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>💡 推荐方案</h2>
+    <div class="status info">
+      <strong>方案 1：使用官方 OpenAI API（推荐）</strong><br>
+      API Base URL: <code>https://api.openai.com/v1</code><br>
+      需要在 <a href="https://platform.openai.com" target="_blank">platform.openai.com</a> 申请 API Key<br>
+      优点：稳定、可靠、文档完善
+    </div>
+    <div class="status warning">
+      <strong>方案 2：继续使用 chatanywhere.tech</strong><br>
+      检查账户配额，尝试其他模型（dall-e-3）<br>
+      优点：可能有免费额度<br>
+      缺点：稳定性可能不如官方 API
+    </div>
+    <div class="status info">
+      <strong>方案 3：配置到环境变量</strong><br>
+      将 API 配置移到 .env.local 文件，方便管理和切换<br>
+      <pre>
+NEXT_PUBLIC_AVATAR_API_URL=https://api.openai.com/v1
+NEXT_PUBLIC_AVATAR_API_KEY=sk-你的密钥
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function addResult(type, message) {
+      const results = document.getElementById('results');
+      const div = document.createElement('div');
+      div.className = `status ${type}`;
+      div.innerHTML = message;
+      results.insertBefore(div, results.firstChild);
+    }
+
+    async function testConnection() {
+      const apiBaseUrl = document.getElementById('apiBaseUrl').value;
+      const apiKey = document.getElementById('apiKey').value;
+
+      addResult('info', '🔌 正在测试连接...');
+
+      try {
+        const response = await fetch(`${apiBaseUrl}/models`, {
+          headers: {
+            'Authorization': `Bearer ${apiKey}`
+          }
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          addResult('success', `✅ 连接成功！找到 ${data.data?.length || 0} 个可用模型`);
+        } else {
+          const error = await response.text();
+          addResult('error', `❌ 连接失败: ${response.status} - ${error}`);
+        }
+      } catch (error) {
+        addResult('error', `❌ 网络错误: ${error.message}`);
+      }
+    }
+
+    async function testGeneration() {
+      const apiBaseUrl = document.getElementById('apiBaseUrl').value;
+      const apiKey = document.getElementById('apiKey').value;
+
+      addResult('info', '🎨 正在测试图像生成（使用 dall-e-2）...');
+
+      try {
+        const response = await fetch(`${apiBaseUrl}/images/generations`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${apiKey}`
+          },
+          body: JSON.stringify({
+            model: 'dall-e-2',
+            prompt: 'A cute cartoon cat',
+            n: 1,
+            size: '256x256'
+          })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          if (data.data && data.data[0]) {
+            const imageUrl = data.data[0].url || data.data[0].b64_json;
+            addResult('success', `✅ 生成成功！<br><img src="${imageUrl}" style="max-width: 200px; border-radius: 8px; margin-top: 10px;">`);
+          }
+        } else {
+          const error = await response.text();
+          addResult('error', `❌ 生成失败: ${response.status}<br><pre>${error}</pre>`);
+        }
+      } catch (error) {
+        addResult('error', `❌ 错误: ${error.message}`);
+      }
+    }
+
+    async function testDifferentModels() {
+      const apiBaseUrl = document.getElementById('apiBaseUrl').value;
+      const apiKey = document.getElementById('apiKey').value;
+      const models = ['dall-e-2', 'dall-e-3'];
+
+      addResult('info', '🔄 正在测试不同模型...');
+
+      for (const model of models) {
+        try {
+          const response = await fetch(`${apiBaseUrl}/images/generations`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${apiKey}`
+            },
+            body: JSON.stringify({
+              model: model,
+              prompt: 'A simple test',
+              n: 1,
+              size: '256x256'
+            })
+          });
+
+          if (response.ok) {
+            addResult('success', `✅ ${model} 可用`);
+          } else {
+            addResult('error', `❌ ${model} 不可用: ${response.status}`);
+          }
+        } catch (error) {
+          addResult('error', `❌ ${model} 错误: ${error.message}`);
+        }
+      }
+    }
+  </script>
+</body>
+</html>

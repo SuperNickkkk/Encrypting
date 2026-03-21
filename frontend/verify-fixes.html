@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>修复验证 - Progress Store</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 { color: #333; margin-bottom: 20px; }
+    .section { margin-bottom: 30px; }
+    .section h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #555;
+    }
+    .status {
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .status.success {
+      background: #E8F5E9;
+      border-left: 4px solid #4CAF50;
+    }
+    .status.error {
+      background: #FFEBEE;
+      border-left: 4px solid #F44336;
+    }
+    .status.info {
+      background: #E3F2FD;
+      border-left: 4px solid #2196F3;
+    }
+    .code-block {
+      background: #1E1E1E;
+      color: #D4D4D4;
+      padding: 15px;
+      border-radius: 8px;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 12px;
+      overflow-x: auto;
+    }
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #007AFF;
+      color: white;
+    }
+    button:hover {
+      background: #0051D5;
+    }
+    .details {
+      margin-top: 10px;
+      padding: 10px;
+      background: #F5F5F5;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✅ Progress Store 修复验证</h1>
+
+    <div class="section">
+      <h2>修复内容</h2>
+      <div class="status success">
+        <strong>1. Selector 无限循环修复</strong>
+        <div class="details">
+          • useWords, useUserStats, useSettings 现在分别订阅稳定的值<br>
+          • 避免了 "Maximum update depth exceeded" 错误<br>
+          • 使用 shallow 比较，只在真正变化时重渲染
+        </div>
+      </div>
+      <div class="status success">
+        <strong>2. Data-loader.tsx 修复</strong>
+        <div class="details">
+          • 使用 getCurrentProgress() 替代直接访问 store.words<br>
+          • 正确处理 null/undefined 情况<br>
+          • 避免了 "Cannot read properties of undefined" 错误
+        </div>
+      </div>
+      <div class="status success">
+        <strong>3. Null 处理优化</strong>
+        <div class="details">
+          • 使用 ?? (nullish coalescing) 替代 ||<br>
+          • 正确保留空数组和 0 值<br>
+          • 更好的类型安全
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>验证清单</h2>
+      <div class="status info">
+        <strong>请检查以下项目：</strong>
+        <div class="details">
+          ☐ 启动开发服务器无错误<br>
+          ☐ 创建用户后可以正常学习<br>
+          ☐ 切换用户时数据正确隔离<br>
+          ☐ 进度页面显示正确<br>
+          ☐ 设置页面正常工作<br>
+          ☐ 无 "Maximum update depth exceeded" 错误<br>
+          ☐ 无 "Cannot read properties of undefined" 错误
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>如何验证</h2>
+      <div class="code-block">
+# 1. 清理缓存并重启
+rm -rf .next
+npm run dev
+
+# 2. 打开浏览器控制台，观察是否有错误
+
+# 3. 创建用户并测试学习流程
+
+# 4. 创建第二个用户，切换用户测试数据隔离
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>技术细节</h2>
+      <div class="code-block">
+// 修复前（无限循环）
+export const useWords = () =>
+  useProgressStore((state) => {
+    const progress = state.getCurrentProgress();
+    return progress?.words || [];  // 每次都是新数组
+  });
+
+// 修复后（稳定订阅）
+export const useWords = () => {
+  const currentUserId = useProgressStore((state) => state.currentUserId);
+  const progressByUser = useProgressStore((state) => state.progressByUser);
+
+  if (!currentUserId) {
+    return [];
+  }
+
+  return progressByUser[currentUserId]?.words ?? [];
+};
+      </div>
+    </div>
+
+    <div class="section">
+      <button onclick="window.close()">关闭验证页面</button>
+    </div>
+  </div>
+
+  <script>
+    console.log('✅ Progress Store 修复验证页面已加载');
+    console.log('');
+    console.log('修复内容：');
+    console.log('1. Selector 无限循环问题已修复');
+    console.log('2. Data-loader.tsx 已更新使用新 API');
+    console.log('3. Null 处理已优化');
+    console.log('');
+    console.log('请在浏览器中测试应用功能。');
+  </script>
+</body>
+</html>

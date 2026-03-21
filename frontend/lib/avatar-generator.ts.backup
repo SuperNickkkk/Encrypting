@@ -1,0 +1,266 @@
+/**
+ * AI头像生成服务
+ *
+ * 功能：
+ * - 基于用户特征生成疯狂动物城风格头像
+ * - 调用OpenAI DALL-E 3 API
+ * - 降级方案（使用默认头像）
+ */
+
+import type { AvatarGenerationRequest, AvatarGenerationResult, AvatarStyle, ZootopiaFeatures } from '@/types/user';
+import { getDefaultAvatar } from './user-utils';
+
+// ============================================================================
+// API配置
+// ============================================================================
+
+const DALLE_API_URL = 'https://api.openai.com/v1/images/generations';
+const API_KEY = 'sk-fBg4CaWMVkd1pLQnKbvoBIfkQlVVBOMV6TEzZ27Rk6YgBcSL';
+
+// ============================================================================
+// 风格提示词模板（疯狂动物城风格）
+// ============================================================================
+
+const stylePrompts: Record<AvatarStyle, string> = {
+  'zootopia-cute': 'Disney Zootopia style, cute bunny Judy Hopps inspired, chibi proportions, big expressive eyes, friendly smile, rounded features, vibrant colors, children\'s book illustration quality',
+  'zootopia-cool': 'Disney Zootopia style, cool fox Nick Wilde inspired, sleek and charming, sly grin, confident expression, stylish details, vibrant colors, animation studio quality',
+  'zootopia-professional': 'Disney Zootopia style, professional buffalo Chief Bogo inspired, strong and reliable, serious but kind expression, authoritative posture, detailed uniform elements, animation quality',
+  'zootopia-artistic': 'Disney Zootopia style, artistic gazelle Shakira inspired, elegant and graceful, beautiful features, glamorous style, sparkly accessories, vibrant stage colors, animation quality',
+  'zootopia-sporty': 'Disney Zootopia style, sporty cheetah inspired, energetic and fast, dynamic pose, athletic build, friendly competitive expression, action-oriented details, animation quality',
+};
+
+// ============================================================================
+// 辅助函数
+// ============================================================================
+
+/**
+ * 转换特征为详细文本描述
+ */
+function featuresToText(features: ZootopiaFeatures): string {
+  const parts: string[] = [];
+
+  // 性别和年龄（更详细的描述）
+  const genderText = features.gender === 'male' ? 'boy' : features.gender === 'female' ? 'girl' : 'child';
+
+  // 年龄段描述
+  let ageDescription = '';
+  if (features.age <= 5) {
+    ageDescription = 'adorable young';
+  } else if (features.age <= 8) {
+    ageDescription = 'cute';
+  } else {
+    ageDescription = 'confident';
+  }
+
+  parts.push(`${ageDescription} ${features.age}-year-old ${genderText}`);
+
+  // 发色（更详细的描述）
+  if (features.hairColor) {
+    const hairColorMap: Record<string, string> = {
+      black: 'glossy black hair',
+      brown: 'warm brown hair',
+      blonde: 'golden blonde hair',
+      red: 'vibrant red hair',
+      gray: 'soft gray hair',
+      other: 'colorful unique hair',
+    };
+    parts.push(hairColorMap[features.hairColor] || 'hair');
+  }
+
+  // 发型（更详细的描述）
+  if (features.hairStyle) {
+    const hairStyleMap: Record<string, string> = {
+      short: 'neat short hair',
+      long: 'flowing long hair',
+      curly: 'bouncy curly hair',
+      ponytail: 'playful ponytail',
+      bald: 'smooth bald head',
+      other: 'unique hairstyle',
+    };
+    parts.push(hairStyleMap[features.hairStyle] || 'hair');
+  }
+
+  // 配饰（更详细的描述）
+  if (features.hasGlasses) {
+    parts.push('wearing fashionable round glasses');
+  }
+
+  if (features.hasHat) {
+    parts.push('wearing a cute colorful hat');
+  }
+
+  // 表情（更详细的描述）
+  if (features.expression) {
+    const expressionMap: Record<string, string> = {
+      friendly: 'warm friendly smile, kind eyes',
+      confident: 'confident smile, bright eyes',
+      shy: 'sweet shy smile, gentle eyes',
+      energetic: 'excited energetic expression, sparkling eyes',
+      calm: 'calm peaceful expression, soft eyes',
+    };
+    parts.push(expressionMap[features.expression] || 'happy expression');
+  }
+
+  // 肤色
+  if (features.skinTone) {
+    const skinToneMap: Record<string, string> = {
+      fair: 'fair skin tone',
+      medium: 'medium skin tone',
+      dark: 'rich dark skin tone',
+    };
+    parts.push(skinToneMap[features.skinTone] || 'skin');
+  }
+
+  return parts.join(', ');
+}
+
+/**
+ * 构建完整的DALL-E提示词（基于用户真实特征）
+ */
+function buildDallEPrompt(request: AvatarGenerationRequest): string {
+  const { features, style } = request;
+  const stylePrompt = stylePrompts[style];
+
+  // 如果有照片，说明这是参考
+  const photoNote = request.photoDataUrl
+    ? "(Reference photo provided for feature matching) "
+    : "";
+
+  // 基础描述 - 详细描述用户特征
+  let prompt = `Create a high-quality cartoon avatar in Disney Zootopia style. ${photoNote}The character should be a ${featuresToText(features)}. `;
+
+  // 添加疯狂动物城风格
+  prompt += `${stylePrompt}. `;
+
+  // 添加质量要求
+  prompt += `The avatar should capture the essence of the child's appearance while making it adorably cartoon-like. `;
+
+  // 添加技术要求
+  prompt += `Professional illustration quality, vibrant colors, clean simple background (light blue or pink gradient), highly detailed, suitable for children's app profile picture.`;
+
+  return prompt;
+}
+
+// ============================================================================
+// OpenAI DALL-E 3 调用
+// ============================================================================
+
+/**
+ * 调用DALL-E 3生成图片
+ */
+async function callDallE3(prompt: string): Promise<string> {
+  console.log('🎨 调用DALL-E 3生成图片...');
+  console.log('📝 提示词:', prompt);
+
+  try {
+    const response = await fetch(DALLE_API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${API_KEY}`,
+      },
+      body: JSON.stringify({
+        model: 'dall-e-3',
+        prompt,
+        n: 1,
+        size: '1024x1024',
+        style: 'vivid', // 使用vivid风格（更鲜艳）
+      }),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`DALL-E API failed: ${response.status} - ${errorText}`);
+    }
+
+    const data = await response.json();
+    const imageUrl = data.data[0].url;
+
+    console.log('✅ DALL-E 3生成成功:', imageUrl);
+
+    return imageUrl;
+  } catch (error) {
+    console.error('❌ DALL-E 3调用失败:', error);
+    throw error;
+  }
+}
+
+/**
+ * 下载图片并转为Base64
+ */
+async function downloadImageAsBase64(url: string): Promise<string> {
+  console.log('📥 下载图片...');
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`图片下载失败: ${response.status}`);
+    }
+
+    const blob = await response.blob();
+
+    // 转为Base64
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        resolve(reader.result as string);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  } catch (error) {
+    console.error('❌ 图片下载失败:', error);
+    throw error;
+  }
+}
+
+// ============================================================================
+// 主要导出函数
+// ============================================================================
+
+/**
+ * 生成头像（主函数）
+ */
+export async function generateAvatarWithFeatures(
+  request: AvatarGenerationRequest
+): Promise<AvatarGenerationResult> {
+  try {
+    // 1. 构建提示词
+    const prompt = buildDallEPrompt(request);
+
+    // 2. 调用DALL-E 3
+    const imageUrl = await callDallE3(prompt);
+
+    // 3. 下载图片
+    const base64 = await downloadImageAsBase64(imageUrl);
+
+    console.log('✅ 头像生成完成');
+
+    return {
+      avatar: base64,
+      prompt,
+      isFallback: false,
+    };
+  } catch (error) {
+    console.error('❌ AI头像生成失败，使用默认头像:', error);
+
+    // 降级：使用默认头像
+    const defaultAvatar = getDefaultAvatar(request.features.gender);
+
+    return {
+      avatar: defaultAvatar,
+      prompt: undefined,
+      isFallback: true,
+    };
+  }
+}
+
+/**
+ * 仅生成提示词（用于预览）
+ */
+export function generateAvatarPromptOnly(
+  features: ZootopiaFeatures,
+  style: AvatarStyle
+): string {
+  return buildDallEPrompt({ features, style });
+}

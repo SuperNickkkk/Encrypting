@@ -1,0 +1,21 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: english-app
+    expose:
+      - "3000"
+    networks:
+      - apps-network
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - NEXT_PUBLIC_LICENSE_ENABLED=${NEXT_PUBLIC_LICENSE_ENABLED:-true}
+    restart: unless-stopped
+
+networks:
+  apps-network:
+    external: true
