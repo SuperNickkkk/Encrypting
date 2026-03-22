@@ -4,9 +4,9 @@ import { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import type { CalendarDay, CalendarWeek, ColorScheme } from '@/types/calendar';
 import { getDayColor } from '@/lib/calendar-utils';
-import { COLOR_SCHEMES } from '@/lib/calendar-utils';
 import { format, startOfMonth, parseISO } from 'date-fns';
 import { zhCN } from 'date-fns/locale';
+import { useCurrentUser } from '@/stores/user-store';
 
 interface HomeCalendarState {
   weeks: CalendarWeek[];
@@ -18,15 +18,26 @@ interface HomeCalendarState {
 /**
  * GitHub-style calendar component for home page
  * Shows full year view (52-53 weeks) to encourage daily practice
+ * Auto-selects color scheme based on user gender (forest for male, purple for female)
  */
 export function HomePracticeCalendar() {
-  const [colorScheme, setColorScheme] = useState<ColorScheme>('rainbow');
+  const currentUser = useCurrentUser();
   const [state, setState] = useState<HomeCalendarState>({
     weeks: [],
     isLoading: true,
     currentStreak: 0,
     totalPracticeDays: 0,
   });
+
+  // Auto-select color scheme based on gender
+  const colorScheme: ColorScheme = useMemo(() => {
+    if (currentUser?.gender === 'male') {
+      return 'forest'; // Forest green for boys
+    } else if (currentUser?.gender === 'female') {
+      return 'purple'; // Purple for girls
+    }
+    return 'rainbow'; // Default fallback
+  }, [currentUser?.gender]);
 
   // Fetch full year practice data
   useEffect(() => {
@@ -274,23 +285,6 @@ export function HomePracticeCalendar() {
           </p>
         </motion.div>
       )}
-
-      {/* Color scheme selector */}
-      <div className="flex justify-center gap-2">
-        {(Object.keys(COLOR_SCHEMES) as ColorScheme[]).map((scheme) => (
-          <button
-            key={scheme}
-            onClick={() => setColorScheme(scheme)}
-            className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
-              colorScheme === scheme
-                ? 'bg-gray-800 text-white'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-            }`}
-          >
-            {COLOR_SCHEMES[scheme].name}
-          </button>
-        ))}
-      </div>
     </div>
   );
 }

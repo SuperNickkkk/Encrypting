@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { CalendarHeader } from './CalendarHeader';
 import { CalendarGrid } from './CalendarGrid';
 import { CalendarLegend } from './CalendarLegend';
 import { CalendarMotivation } from './CalendarMotivation';
 import type { CalendarData, StreakInfo, AchievementBadge, ColorScheme } from '@/types/calendar';
-import { COLOR_SCHEMES } from '@/lib/calendar-utils';
+import { useCurrentUser } from '@/stores/user-store';
 
 interface PracticeCalendarProps {
   /** Number of days to display (default: 365) */
@@ -27,9 +27,10 @@ interface CalendarState {
  *
  * GitHub-style contribution calendar for children's English typing practice.
  * Displays daily practice time using color intensity with motivational elements.
+ * Auto-selects color scheme based on user gender (forest for male, purple for female).
  */
 export function PracticeCalendar({ daysToDisplay = 365 }: PracticeCalendarProps) {
-  const [colorScheme, setColorScheme] = useState<ColorScheme>('rainbow');
+  const currentUser = useCurrentUser();
   const [state, setState] = useState<CalendarState>({
     calendar: null,
     streaks: null,
@@ -38,13 +39,15 @@ export function PracticeCalendar({ daysToDisplay = 365 }: PracticeCalendarProps)
     error: null,
   });
 
-  // Load color scheme from localStorage
-  useEffect(() => {
-    const savedScheme = localStorage.getItem('calendar-color-scheme') as ColorScheme;
-    if (savedScheme && COLOR_SCHEMES[savedScheme]) {
-      setColorScheme(savedScheme);
+  // Auto-select color scheme based on gender
+  const colorScheme: ColorScheme = useMemo(() => {
+    if (currentUser?.gender === 'male') {
+      return 'forest'; // Forest green for boys
+    } else if (currentUser?.gender === 'female') {
+      return 'purple'; // Purple for girls
     }
-  }, []);
+    return 'rainbow'; // Default fallback
+  }, [currentUser?.gender]);
 
   // Fetch calendar data
   useEffect(() => {
@@ -94,12 +97,6 @@ export function PracticeCalendar({ daysToDisplay = 365 }: PracticeCalendarProps)
     fetchCalendarData();
   }, [daysToDisplay]);
 
-  // Save color scheme to localStorage
-  const handleColorSchemeChange = (scheme: ColorScheme) => {
-    setColorScheme(scheme);
-    localStorage.setItem('calendar-color-scheme', scheme);
-  };
-
   // Loading state
   if (state.isLoading) {
     return (
@@ -141,27 +138,8 @@ export function PracticeCalendar({ daysToDisplay = 365 }: PracticeCalendarProps)
       className="rounded-2xl bg-white p-6 shadow-xl"
     >
       {/* Header */}
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4">
         <h2 className="text-3xl font-bold text-gray-800">📅 练习日历</h2>
-
-        {/* Color scheme selector */}
-        <div className="flex gap-1">
-          {(Object.keys(COLOR_SCHEMES) as ColorScheme[]).map((scheme) => (
-            <motion.button
-              key={scheme}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => handleColorSchemeChange(scheme)}
-              className={`px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
-                colorScheme === scheme
-                  ? 'bg-blue-500 text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              {COLOR_SCHEMES[scheme].name}
-            </motion.button>
-          ))}
-        </div>
       </div>
 
       {/* Statistics header */}

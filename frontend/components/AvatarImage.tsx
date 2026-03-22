@@ -60,6 +60,7 @@ export function AvatarImage({
 
   const isHttpUrl = displayAvatar?.startsWith('http');
   const isSvg = displayAvatar?.startsWith('<svg');
+  const isEmoji = displayAvatar && displayAvatar.length <= 10 && /^[\p{Emoji}\p{Emoji_Component}]+$/u.test(displayAvatar);
 
   // Debug logging
   useEffect(() => {
@@ -72,13 +73,24 @@ export function AvatarImage({
     console.log('  isLoading:', isLoading);
     console.log('  displayAvatar:', displayAvatar, '(length:', displayAvatar?.length, ')');
     console.log('  isHttpUrl:', isHttpUrl);
-  }, [avatar, userId, shouldLoadFromIndexedDB, indexedDBAvatar, isLoading, displayAvatar, isHttpUrl]);
+    console.log('  isSvg:', isSvg);
+    console.log('  isEmoji:', isEmoji);
+  }, [avatar, userId, shouldLoadFromIndexedDB, indexedDBAvatar, isLoading, displayAvatar, isHttpUrl, isSvg, isEmoji]);
 
   // 如果正在加载 IndexedDB 头像，显示 SVG 占位符
   if (isLoading && shouldLoadFromIndexedDB) {
     return (
       <div className={containerClassName}>
         <div dangerouslySetInnerHTML={{ __html: getDefaultSVGAvatar(gender, username) }} className={className} />
+      </div>
+    );
+  }
+
+  // Emoji 头像：直接显示
+  if (isEmoji) {
+    return (
+      <div className={`${containerClassName} flex items-center justify-center text-5xl`}>
+        {displayAvatar}
       </div>
     );
   }
