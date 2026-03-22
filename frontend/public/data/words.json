@@ -5101,5 +5101,49 @@
       "easeFactor": 2.5,
       "interval": 0
     }
+  },
+  {
+    "id": "unit_1774142378300_m01gk52g1_0",
+    "category": "custom",
+    "categoryId": "custom",
+    "order": 244,
+    "word": "apple",
+    "ipa": "/ˈæpl/",
+    "chinese": "苹果",
+    "example": "I like to eat apples.",
+    "difficultyLevel": 1,
+    "unitId": "unit_1774142378300_m01gk52g1",
+    "mastery": {
+      "attempts": 0,
+      "correctCount": 0,
+      "averageTime": null,
+      "lastAttempt": null,
+      "difficultyLevel": 1,
+      "nextReview": null,
+      "easeFactor": 2.5,
+      "interval": 0
+    }
+  },
+  {
+    "id": "unit_1774142378300_m01gk52g1_1",
+    "category": "custom",
+    "categoryId": "custom",
+    "order": 245,
+    "word": "banana",
+    "ipa": "/bəˈnɑːnə/",
+    "chinese": "香蕉",
+    "example": "Monkeys love bananas.",
+    "difficultyLevel": 1,
+    "unitId": "unit_1774142378300_m01gk52g1",
+    "mastery": {
+      "attempts": 0,
+      "correctCount": 0,
+      "averageTime": null,
+      "lastAttempt": null,
+      "difficultyLevel": 1,
+      "nextReview": null,
+      "easeFactor": 2.5,
+      "interval": 0
+    }
   }
 ]

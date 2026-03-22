@@ -1,0 +1,15 @@
+[
+  {
+    "id": "unit_1774142378300_m01gk52g1",
+    "name": "示例单元 - 水果单词",
+    "uploadMethod": "json",
+    "uploadedBy": "temp-user",
+    "wordCount": 2,
+    "status": "active",
+    "createdAt": "2026-03-22T01:19:38.300Z",
+    "wordIds": [
+      "unit_1774142378300_m01gk52g1_0",
+      "unit_1774142378300_m01gk52g1_1"
+    ]
+  }
+]
