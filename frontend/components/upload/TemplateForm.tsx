@@ -72,7 +72,9 @@ export default function TemplateForm({ onSuccess }: TemplateFormProps) {
     setMessage(null);
 
     try {
-      const response = await fetch('/api/words', {
+      // 使用 basePath 支持 /english 路径
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '/english';
+      const response = await fetch(`${basePath}/api/words`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

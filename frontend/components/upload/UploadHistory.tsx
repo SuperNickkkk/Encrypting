@@ -17,7 +17,9 @@ export default function UploadHistory() {
       setLoading(true);
       setError(null);
 
-      const response = await fetch('/api/words/history?limit=10');
+      // 使用 basePath 支持 /english 路径
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '/english';
+      const response = await fetch(`${basePath}/api/words/history?limit=10`);
       const data = await response.json();
 
       if (data.success) {
