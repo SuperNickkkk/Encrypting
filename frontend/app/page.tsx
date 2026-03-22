@@ -7,6 +7,7 @@ import { AlgorithmShowcase } from '@/components/AlgorithmShowcase';
 import { useCurrentUser, useIsFirstTime, useAllUsers, useHasHydrated, useSetCurrentUser } from '@/stores/user-store';
 import { checkUserLicense, getLocalLicenseStatus } from '@/lib/license-check';
 import { AvatarImage } from '@/components/AvatarImage';
+import { HomePracticeCalendar } from '@/components/calendar/HomePracticeCalendar';
 
 const menuOptions = [
   {
@@ -367,6 +368,17 @@ export default function Home() {
         {/* 智能记忆算法展示 */}
         <div className="w-full max-w-5xl mt-8 mb-12 px-4">
           <AlgorithmShowcase />
+        </div>
+
+        {/* 练习日历 - 激励每日打卡 */}
+        <div className="w-full max-w-3xl mb-12 px-4">
+          <div className="rounded-2xl bg-white p-6 shadow-xl border-2 border-purple-200">
+            <div className="text-center mb-4">
+              <h3 className="text-2xl font-bold text-gray-800 mb-1">📅 最近7天</h3>
+              <p className="text-sm text-gray-600">每天练习，养成好习惯！</p>
+            </div>
+            <HomePracticeCalendar />
+          </div>
         </div>
       </div>
 

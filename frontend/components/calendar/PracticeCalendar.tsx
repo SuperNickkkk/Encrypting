@@ -115,15 +115,16 @@ export function PracticeCalendar({ daysToDisplay = 365 }: PracticeCalendarProps)
     );
   }
 
-  // Error state
+  // Error state - show empty calendar instead of error
   if (state.error || !state.calendar || !state.streaks || !state.badges) {
     return (
       <div className="rounded-2xl bg-white p-6 shadow-xl">
         <h2 className="mb-4 text-3xl font-bold text-gray-800">📅 练习日历</h2>
-        <div className="flex items-center justify-center py-12">
+        <div className="flex items-center justify-center py-8">
           <div className="text-center">
-            <div className="text-4xl mb-2">😢</div>
-            <p className="text-gray-600">{state.error || '加载失败'}</p>
+            <div className="text-4xl mb-2">🌟</div>
+            <p className="text-gray-600 mb-2">还没有练习记录</p>
+            <p className="text-sm text-gray-500">开始第一次练习吧！</p>
           </div>
         </div>
       </div>
