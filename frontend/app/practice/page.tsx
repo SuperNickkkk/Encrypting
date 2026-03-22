@@ -37,6 +37,7 @@ import {
 } from '@/lib/ai-analysis';
 import { syncCompleteSession } from '@/lib/supabase-sync-extended';
 import { getCurrentUser } from '@/lib/simple-auth';
+import { triggerCalendarRefresh } from '@/lib/calendar-events';
 import type { PracticeSession, TypingError } from '@/types/extended-data';
 
 type PracticeState = 'loading' | 'practicing' | 'learning' | 'complete' | 'finished' | 'analyzing';
@@ -606,6 +607,8 @@ export default function PracticePage() {
         syncCompleteSession({ session, errors: [] }).then((result) => {
           if (result.success) {
             console.log('✅ 扩展分析数据已同步');
+            // 触发日历刷新事件，让首页日历更新
+            triggerCalendarRefresh();
           } else {
             console.warn('⚠️ 扩展分析同步失败:', result.error);
           }

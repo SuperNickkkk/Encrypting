@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { CalendarHeader } from './CalendarHeader';
 import { CalendarGrid } from './CalendarGrid';
@@ -8,6 +8,7 @@ import { CalendarLegend } from './CalendarLegend';
 import { CalendarMotivation } from './CalendarMotivation';
 import type { CalendarData, StreakInfo, AchievementBadge, ColorScheme } from '@/types/calendar';
 import { useCurrentUser } from '@/stores/user-store';
+import { useCalendarRefresh } from '@/lib/calendar-events';
 
 interface PracticeCalendarProps {
   /** Number of days to display (default: 365) */
@@ -49,53 +50,59 @@ export function PracticeCalendar({ daysToDisplay = 365 }: PracticeCalendarProps)
     return 'rainbow'; // Default fallback
   }, [currentUser?.gender]);
 
-  // Fetch calendar data
-  useEffect(() => {
-    async function fetchCalendarData() {
-      setState((prev) => ({ ...prev, isLoading: true, error: null }));
+  // Fetch calendar data function
+  const fetchCalendarData = useCallback(async () => {
+    setState((prev) => ({ ...prev, isLoading: true, error: null }));
 
-      try {
-        const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '/english';
-        const response = await fetch(
-          `${basePath}/api/calendar?days=${daysToDisplay}`,
-          {
-            headers: {
-              'Content-Type': 'application/json',
-            },
-          }
-        );
-
-        if (!response.ok) {
-          throw new Error('获取日历数据失败');
+    try {
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '/english';
+      const response = await fetch(
+        `${basePath}/api/calendar?days=${daysToDisplay}`,
+        {
+          headers: {
+            'Content-Type': 'application/json',
+          },
         }
+      );
 
-        const result = await response.json();
-
-        if (!result.success) {
-          throw new Error(result.error || '未知错误');
-        }
-
-        setState({
-          calendar: result.data.calendar,
-          streaks: result.data.streaks,
-          badges: result.data.badges,
-          isLoading: false,
-          error: null,
-        });
-      } catch (err) {
-        console.error('Failed to fetch calendar data:', err);
-        setState({
-          calendar: null,
-          streaks: null,
-          badges: null,
-          isLoading: false,
-          error: String(err),
-        });
+      if (!response.ok) {
+        throw new Error('获取日历数据失败');
       }
-    }
 
-    fetchCalendarData();
+      const result = await response.json();
+
+      if (!result.success) {
+        throw new Error(result.error || '未知错误');
+      }
+
+      setState({
+        calendar: result.data.calendar,
+        streaks: result.data.streaks,
+        badges: result.data.badges,
+        isLoading: false,
+        error: null,
+      });
+    } catch (err) {
+      console.error('Failed to fetch calendar data:', err);
+      setState({
+        calendar: null,
+        streaks: null,
+        badges: null,
+        isLoading: false,
+        error: String(err),
+      });
+    }
   }, [daysToDisplay]);
+
+  // Fetch data on mount
+  useEffect(() => {
+    fetchCalendarData();
+  }, [fetchCalendarData]);
+
+  // Listen for calendar refresh events
+  useCalendarRefresh(() => {
+    fetchCalendarData();
+  });
 
   // Loading state
   if (state.isLoading) {

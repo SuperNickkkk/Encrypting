@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import type { CalendarDay, CalendarWeek, ColorScheme } from '@/types/calendar';
 import { getDayColor } from '@/lib/calendar-utils';
 import { format, startOfMonth, parseISO } from 'date-fns';
 import { zhCN } from 'date-fns/locale';
 import { useCurrentUser } from '@/stores/user-store';
+import { useCalendarRefresh } from '@/lib/calendar-events';
 
 interface HomeCalendarState {
   weeks: CalendarWeek[];
@@ -19,6 +20,7 @@ interface HomeCalendarState {
  * GitHub-style calendar component for home page
  * Shows full year view (52-53 weeks) to encourage daily practice
  * Auto-selects color scheme based on user gender (forest for male, purple for female)
+ * Auto-refreshes when practice data updates
  */
 export function HomePracticeCalendar() {
   const currentUser = useCurrentUser();
@@ -28,6 +30,15 @@ export function HomePracticeCalendar() {
     currentStreak: 0,
     totalPracticeDays: 0,
   });
+
+  // Get today's date in local timezone (YYYY-MM-DD format)
+  const todayDate = useMemo(() => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }, []);
 
   // Auto-select color scheme based on gender
   const colorScheme: ColorScheme = useMemo(() => {
@@ -39,53 +50,59 @@ export function HomePracticeCalendar() {
     return 'rainbow'; // Default fallback
   }, [currentUser?.gender]);
 
-  // Fetch full year practice data
-  useEffect(() => {
-    async function fetchCalendarData() {
-      setState((prev) => ({ ...prev, isLoading: true }));
+  // Fetch calendar data function
+  const fetchCalendarData = useCallback(async () => {
+    setState((prev) => ({ ...prev, isLoading: true }));
 
-      try {
-        const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '/english';
-        const response = await fetch(
-          `${basePath}/api/calendar?days=365`,
-          {
-            headers: { 'Content-Type': 'application/json' },
-          }
-        );
-
-        if (response.ok) {
-          const result = await response.json();
-          if (result.success && result.data) {
-            setState({
-              weeks: result.data.calendar.weeks,
-              isLoading: false,
-              currentStreak: result.data.streaks.currentStreak,
-              totalPracticeDays: result.data.calendar.totalPracticeDays,
-            });
-            return;
-          }
+    try {
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '/english';
+      const response = await fetch(
+        `${basePath}/api/calendar?days=365`,
+        {
+          headers: { 'Content-Type': 'application/json' },
         }
+      );
 
-        // If API fails, show empty state
-        setState({
-          weeks: [],
-          isLoading: false,
-          currentStreak: 0,
-          totalPracticeDays: 0,
-        });
-      } catch (err) {
-        console.log('Calendar fetch failed, showing empty state:', err);
-        setState({
-          weeks: [],
-          isLoading: false,
-          currentStreak: 0,
-          totalPracticeDays: 0,
-        });
+      if (response.ok) {
+        const result = await response.json();
+        if (result.success && result.data) {
+          setState({
+            weeks: result.data.calendar.weeks,
+            isLoading: false,
+            currentStreak: result.data.streaks.currentStreak,
+            totalPracticeDays: result.data.calendar.totalPracticeDays,
+          });
+          return;
+        }
       }
-    }
 
-    fetchCalendarData();
+      // If API fails, show empty state
+      setState({
+        weeks: [],
+        isLoading: false,
+        currentStreak: 0,
+        totalPracticeDays: 0,
+      });
+    } catch (err) {
+      console.log('Calendar fetch failed, showing empty state:', err);
+      setState({
+        weeks: [],
+        isLoading: false,
+        currentStreak: 0,
+        totalPracticeDays: 0,
+      });
+    }
   }, []);
+
+  // Fetch data on mount
+  useEffect(() => {
+    fetchCalendarData();
+  }, [fetchCalendarData]);
+
+  // Listen for calendar refresh events
+  useCalendarRefresh(() => {
+    fetchCalendarData();
+  });
 
   // Calculate month labels for GitHub-style layout
   const monthLabels = useMemo(() => {
@@ -186,7 +203,7 @@ export function HomePracticeCalendar() {
                 <div key={weekIndex} className="flex flex-col gap-[2px]">
                   {week.days.slice(0, 7).map((day, dayIndex) => {
                     const bgColor = getDayColor(day.intensityLevel, colorScheme);
-                    const isToday = day.date === new Date().toISOString().split('T')[0];
+                    const isToday = day.date === todayDate;
 
                     return (
                       <motion.div
