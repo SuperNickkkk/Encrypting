@@ -96,5 +96,12 @@
     "id": "category_13",
     "name": "【其他】",
     "wordCount": 26
+  },
+  {
+    "icon": "✨",
+    "color": "bg-purple-500",
+    "id": "custom",
+    "name": "【自定义】",
+    "wordCount": 2
   }
 ]
