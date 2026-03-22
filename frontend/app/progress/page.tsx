@@ -5,6 +5,7 @@ import { useUserStats, useWords } from '@/stores/progress-store';
 import { MemoryStatusGrid } from '@/components/progress/MemoryStatusGrid';
 import { WeeklyStatsCards } from '@/components/progress/WeeklyStatsCards';
 import { NeedReinforcementList } from '@/components/progress/NeedReinforcementList';
+import { PracticeCalendar } from '@/components/calendar/PracticeCalendar';
 
 export default function ProgressPage() {
   const userStats = useUserStats();
@@ -85,6 +86,11 @@ export default function ProgressPage() {
           <div className="text-2xl font-bold text-orange-600">{userStats.streakDays}</div>
           <div className="text-lg text-gray-600">连续天数</div>
         </div>
+      </div>
+
+      {/* Practice Calendar */}
+      <div className="mb-6">
+        <PracticeCalendar daysToDisplay={365} />
       </div>
 
       {/* 记忆状态网格 */}
