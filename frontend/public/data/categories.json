@@ -1,107 +1,184 @@
 [
   {
-    "icon": "🐾",
-    "color": "bg-green-500",
-    "id": "animals",
-    "name": "【动物类】",
-    "wordCount": 8
-  },
-  {
-    "icon": "📚",
-    "color": "bg-blue-500",
-    "id": "study",
-    "name": "【学习类】",
-    "wordCount": 27
-  },
-  {
-    "icon": "📝",
+    "icon": "🏠",
     "color": "bg-gray-500",
-    "id": "category_2",
-    "name": "【数字 / 交通工具类】",
-    "wordCount": 19
+    "id": "appliances",
+    "name": "Appliances (电器)",
+    "wordCount": 0
   },
   {
-    "icon": "📝",
+    "icon": "👕",
     "color": "bg-gray-500",
-    "id": "category_3",
-    "name": "【家庭 / 身份类】",
-    "wordCount": 21
-  },
-  {
-    "icon": "📝",
-    "color": "bg-gray-500",
-    "id": "category_4",
-    "name": "【地点 / 自然类】",
-    "wordCount": 33
-  },
-  {
-    "icon": "📝",
-    "color": "bg-gray-500",
-    "id": "category_5",
-    "name": "【方向类】",
-    "wordCount": 6
-  },
-  {
-    "icon": "📝",
-    "color": "bg-gray-500",
-    "id": "category_6",
-    "name": "【时间 / 季节 / 月份类】",
-    "wordCount": 28
-  },
-  {
-    "icon": "📝",
-    "color": "bg-gray-500",
-    "id": "category_7",
-    "name": "【天气类】",
-    "wordCount": 3
-  },
-  {
-    "icon": "📝",
-    "color": "bg-gray-500",
-    "id": "category_8",
-    "name": "【运动 / 娱乐类】",
-    "wordCount": 10
-  },
-  {
-    "icon": "📝",
-    "color": "bg-gray-500",
-    "id": "category_9",
-    "name": "【身体部位类】",
-    "wordCount": 4
-  },
-  {
-    "icon": "📝",
-    "color": "bg-gray-500",
-    "id": "category_10",
-    "name": "【家居 / 日常用品类】",
-    "wordCount": 38
+    "id": "clothes_and_accessories",
+    "name": "Clothes and Accessories (衣服与配饰)",
+    "wordCount": 0
   },
   {
     "icon": "🍎",
     "color": "bg-red-500",
-    "id": "food",
-    "name": "【食物类】",
-    "wordCount": 20
+    "id": "food_and_drink",
+    "name": "Food and Drink (食物与饮品)",
+    "wordCount": 0
   },
   {
-    "icon": "📝",
-    "color": "bg-gray-500",
-    "id": "category_12",
-    "name": "【感官类】",
-    "wordCount": 2
-  },
-  {
-    "icon": "📝",
-    "color": "bg-gray-500",
-    "id": "category_13",
-    "name": "【其他】",
-    "wordCount": 26
-  },
-  {
-    "icon": "✨",
+    "icon": "🏠",
     "color": "bg-purple-500",
-    "id": "custom",
-    "name": "【自定义】",
-    "wordCount": 2
+    "id": "house_and_home",
+    "name": "House and Home (房屋与家)",
+    "wordCount": 0
+  },
+  {
+    "icon": "👨‍👩‍👧‍👦",
+    "color": "bg-gray-500",
+    "id": "family_and_friends",
+    "name": "Family and Friends (家人与朋友)",
+    "wordCount": 0
+  },
+  {
+    "icon": "🎮",
+    "color": "bg-gray-500",
+    "id": "hobbies_and_leisure",
+    "name": "Hobbies and Leisure (爱好与休闲)",
+    "wordCount": 0
+  },
+  {
+    "icon": "🎮",
+    "color": "bg-gray-500",
+    "id": "entertainment_and_media",
+    "name": "Entertainment and Media (娱乐与媒体)",
+    "wordCount": 0
+  },
+  {
+    "icon": "⚽",
+    "color": "bg-orange-500",
+    "id": "sport",
+    "name": "Sport (运动)",
+    "wordCount": 0
+  },
+  {
+    "icon": "📚",
+    "color": "bg-blue-500",
+    "id": "education",
+    "name": "Education (教育)",
+    "wordCount": 0
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "work_and_jobs",
+    "name": "Work and Jobs (工作与职业)",
+    "wordCount": 0
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "communication_and_technology",
+    "name": "Communication and Technology (通信与科技)",
+    "wordCount": 0
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "documents_and_texts",
+    "name": "Documents and Texts (文件与文本)",
+    "wordCount": 0
+  },
+  {
+    "icon": "🏙️",
+    "color": "bg-teal-500",
+    "id": "places_buildings",
+    "name": "Places: Buildings (地点:建筑物)",
+    "wordCount": 0
+  },
+  {
+    "icon": "🏙️",
+    "color": "bg-teal-500",
+    "id": "places_countryside",
+    "name": "Places: Countryside (地点:乡村)",
+    "wordCount": 0
+  },
+  {
+    "icon": "🏙️",
+    "color": "bg-teal-500",
+    "id": "places_town_and_city",
+    "name": "Places: Town and City (地点:城镇与城市)",
+    "wordCount": 0
+  },
+  {
+    "icon": "⚽",
+    "color": "bg-orange-500",
+    "id": "travel_and_transport",
+    "name": "Travel and Transport (旅行与交通)",
+    "wordCount": 0
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "the_natural_world",
+    "name": "The Natural World (自然)",
+    "wordCount": 0
+  },
+  {
+    "icon": "🌤️",
+    "color": "bg-cyan-500",
+    "id": "weather",
+    "name": "Weather (天气)",
+    "wordCount": 0
+  },
+  {
+    "icon": "🕐",
+    "color": "bg-indigo-500",
+    "id": "time",
+    "name": "Time (时间)",
+    "wordCount": 0
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "measurements",
+    "name": "Measurements (测量单位)",
+    "wordCount": 0
+  },
+  {
+    "icon": "🔢",
+    "color": "bg-gray-500",
+    "id": "numbers",
+    "name": "Numbers (数字)",
+    "wordCount": 0
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "descriptions",
+    "name": "Descriptions (描述性形容词)",
+    "wordCount": 0
+  },
+  {
+    "icon": "⚽",
+    "color": "bg-pink-500",
+    "id": "health_medicine_and_exercise",
+    "name": "Health, Medicine and Exercise (健康、医疗与锻炼)",
+    "wordCount": 0
+  },
+  {
+    "icon": "🎨",
+    "color": "bg-gray-500",
+    "id": "colours",
+    "name": "Colours (颜色)",
+    "wordCount": 0
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "shopping_and_services",
+    "name": "Shopping and Services (购物与服务)",
+    "wordCount": 0
+  },
+  {
+    "icon": "📝",
+    "color": "bg-gray-500",
+    "id": "key_phrases",
+    "name": "Key Phrases (核心词组)",
+    "wordCount": 0
   }
 ]

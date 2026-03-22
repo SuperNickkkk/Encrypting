@@ -1,0 +1,1587 @@
+[
+  {
+    "unitName": "Family and Friends (家人与朋友)",
+    "description": "KET vocabulary for family members, relationships, and friends",
+    "words": [
+      {
+        "word": "aunt",
+        "ipa": "/ænt/",
+        "chinese": "伯母;婶;姨;姑;舅妈",
+        "example": "My aunt lives in London.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "boy",
+        "ipa": "/bɔɪ/",
+        "chinese": "男孩",
+        "example": "The boy is playing football.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "brother",
+        "ipa": "/ˈbrʌðə(r)/",
+        "chinese": "兄弟",
+        "example": "I have one brother.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "child",
+        "ipa": "/tʃaɪld/",
+        "chinese": "孩子",
+        "example": "Every child needs love.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "cousin",
+        "ipa": "/ˈkʌzn/",
+        "chinese": "堂兄弟(或姐妹);表兄弟(或姐妹)",
+        "example": "My cousin is coming to visit.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "dad/daddy",
+        "ipa": "/dæd/ /ˈdædi/",
+        "chinese": "爸爸",
+        "example": "Dad is at work.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "daughter",
+        "ipa": "/ˈdɔːtə(r)/",
+        "chinese": "女儿",
+        "example": "His daughter is very smart.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "family",
+        "ipa": "/ˈfæməli/",
+        "chinese": "家庭",
+        "example": "My family is big.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "father",
+        "ipa": "/ˈfɑːðə(r)/",
+        "chinese": "父亲",
+        "example": "My father is a doctor.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "friend",
+        "ipa": "/frend/",
+        "chinese": "朋友",
+        "example": "She is my best friend.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "friendly",
+        "ipa": "/ˈfrendli/",
+        "chinese": "友好的",
+        "example": "The people here are very friendly.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "girl",
+        "ipa": "/ɡɜːl/",
+        "chinese": "女孩",
+        "example": "The girl is reading a book.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "grandchild",
+        "ipa": "/ˈɡræntʃaɪld/",
+        "chinese": "(外)孙子;(外)孙女",
+        "example": "They have three grandchildren.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "grandad/granddad",
+        "ipa": "/ˈɡrændæd/",
+        "chinese": "爷爷;外公",
+        "example": "Grandad tells great stories.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "granddaughter",
+        "ipa": "/ˈɡrændɔːtə(r)/",
+        "chinese": "(外)孙女",
+        "example": "His granddaughter is cute.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "grandfather",
+        "ipa": "/ˈɡrændfɑːðə(r)/",
+        "chinese": "爷爷;外公",
+        "example": "My grandfather is 70 years old.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "grandma",
+        "ipa": "/ˈɡrænmɑː/",
+        "chinese": "奶奶;外婆",
+        "example": "Grandma cooks delicious food.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "grandmother",
+        "ipa": "/ˈɡrændmʌðə(r)/",
+        "chinese": "奶奶;外婆",
+        "example": "My grandmother lives with us.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "grandpa",
+        "ipa": "/ˈɡrænpɑː/",
+        "chinese": "爷爷;外公",
+        "example": "Grandpa likes fishing.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "grandparent",
+        "ipa": "/ˈɡrænpeərənt/",
+        "chinese": "(外)祖父母",
+        "example": "I love my grandparents.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "grandson",
+        "ipa": "/ˈɡrænsʌn/",
+        "chinese": "(外)孙子",
+        "example": "Her grandson is very tall.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "granny",
+        "ipa": "/ˈɡræni/",
+        "chinese": "奶奶;外婆",
+        "example": "Granny is kind.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "group",
+        "ipa": "/ɡruːp/",
+        "chinese": "组;群",
+        "example": "We work in a group.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "guest",
+        "ipa": "/ɡest/",
+        "chinese": "客人;宾客",
+        "example": "We have many guests today.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "guy",
+        "ipa": "/ɡaɪ/",
+        "chinese": "小伙子;男人",
+        "example": "That guy is my classmate.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "husband",
+        "ipa": "/ˈhʌzbənd/",
+        "chinese": "丈夫",
+        "example": "Her husband is a teacher.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "love",
+        "ipa": "/lʌv/",
+        "chinese": "爱;爱恋",
+        "example": "I love my family.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "married",
+        "ipa": "/ˈmærid/",
+        "chinese": "已婚的",
+        "example": "They are married.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "Miss",
+        "ipa": "/mɪs/",
+        "chinese": "小姐",
+        "example": "Miss White is our teacher.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "mother",
+        "ipa": "/ˈmʌðə(r)/",
+        "chinese": "母亲",
+        "example": "My mother is kind.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "Mr",
+        "ipa": "/ˈmɪstə(r)/",
+        "chinese": "先生",
+        "example": "Mr Smith is my neighbor.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "Mrs",
+        "ipa": "/ˈmɪsɪz/",
+        "chinese": "夫人",
+        "example": "Mrs Jones has a cat.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "Ms",
+        "ipa": "/mɪz/",
+        "chinese": "女士",
+        "example": "Ms Brown works here.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "mum/mummy",
+        "ipa": "/mʌm/ /ˈmʌmi/",
+        "chinese": "妈妈",
+        "example": "Mum is cooking dinner.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "neighbour",
+        "ipa": "/ˈneɪbə(r)/",
+        "chinese": "邻居",
+        "example": "My neighbour is very nice.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "parent",
+        "ipa": "/ˈpeərənt/",
+        "chinese": "父母",
+        "example": "My parents love me.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "penfriend",
+        "ipa": "/ˈpenfrend/",
+        "chinese": "笔友",
+        "example": "I have a penfriend in France.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "sister",
+        "ipa": "/ˈsɪstə(r)/",
+        "chinese": "姐妹",
+        "example": "My sister is 15 years old.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "son",
+        "ipa": "/sʌn/",
+        "chinese": "儿子",
+        "example": "Their son is a student.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "surname",
+        "ipa": "/ˈsɜːneɪm/",
+        "chinese": "姓氏",
+        "example": "What is your surname?",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "teenager",
+        "ipa": "/ˈtiːneɪdʒə(r)/",
+        "chinese": "青少年",
+        "example": "Many teenagers like music.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "uncle",
+        "ipa": "/ˈʌŋkl/",
+        "chinese": "叔叔;伯父;姑父",
+        "example": "My uncle is tall.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "wife",
+        "ipa": "/waɪf/",
+        "chinese": "妻子",
+        "example": "His wife is a doctor.",
+        "difficultyLevel": 1
+      }
+    ]
+  },
+  {
+    "unitName": "Hobbies and Leisure (爱好与休闲)",
+    "description": "KET vocabulary for hobbies, free time activities, and leisure",
+    "words": [
+      {
+        "word": "barbecue",
+        "ipa": "/ˈbɑːbɪkjuː/",
+        "chinese": "烤肉;烧烤",
+        "example": "We had a barbecue yesterday.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "beach",
+        "ipa": "/biːtʃ/",
+        "chinese": "海滩",
+        "example": "Let's go to the beach.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "bicycle",
+        "ipa": "/ˈbaɪsɪkl/",
+        "chinese": "自行车",
+        "example": "I ride my bicycle to school.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "bike",
+        "ipa": "/baɪk/",
+        "chinese": "自行车",
+        "example": "My bike is red.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "book",
+        "ipa": "/bʊk/",
+        "chinese": "书",
+        "example": "This book is interesting.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "camera",
+        "ipa": "/ˈkæmrə/",
+        "chinese": "照相机;摄影机",
+        "example": "I have a new camera.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "camp",
+        "ipa": "/kæmp/",
+        "chinese": "营地",
+        "example": "We camp in the mountains.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "camping",
+        "ipa": "/ˈkæmpɪŋ/",
+        "chinese": "露营",
+        "example": "Camping is fun.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "campsite",
+        "ipa": "/ˈkæmpsaɪt/",
+        "chinese": "野营地",
+        "example": "The campsite is near the river.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "CD (player)",
+        "ipa": "/ˌsiːˈdiː/",
+        "chinese": "CD(播放器)",
+        "example": "I listen to CDs every day.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "club",
+        "ipa": "/klʌb/",
+        "chinese": "俱乐部",
+        "example": "I join a music club.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "collect",
+        "ipa": "/kəˈlekt/",
+        "chinese": "收集",
+        "example": "I collect stamps.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "computer",
+        "ipa": "/kəmˈpjuːtə(r)/",
+        "chinese": "电脑",
+        "example": "I use my computer for homework.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "cycling",
+        "ipa": "/ˈsaɪklɪŋ/",
+        "chinese": "骑自行车运动",
+        "example": "Cycling is good exercise.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "dance",
+        "ipa": "/dɑːns/",
+        "chinese": "跳舞",
+        "example": "Can you dance?",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "draw",
+        "ipa": "/drɔː/",
+        "chinese": "画",
+        "example": "I like to draw pictures.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "DVD (player)",
+        "ipa": "/ˌdiːviːˈdiː/",
+        "chinese": "DVD(播放器)",
+        "example": "We watch DVDs on weekends.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "festival",
+        "ipa": "/ˈfestɪvl/",
+        "chinese": "节日",
+        "example": "The festival is in August.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "go out",
+        "ipa": "/ɡəʊ aʊt/",
+        "chinese": "出去",
+        "example": "Let's go out tonight.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "go shopping",
+        "ipa": "/ɡəʊ ˈʃɒpɪŋ/",
+        "chinese": "购物",
+        "example": "I go shopping with my mum.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "guitar",
+        "ipa": "/ɡɪˈtɑː(r)/",
+        "chinese": "吉他",
+        "example": "He plays the guitar well.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "hobby",
+        "ipa": "/ˈhɒbi/",
+        "chinese": "业余爱好",
+        "example": "Reading is my hobby.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "holidays",
+        "ipa": "/ˈhɒlədeɪz/",
+        "chinese": "假期",
+        "example": "Where do you go for holidays?",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "join",
+        "ipa": "/dʒɔɪn/",
+        "chinese": "加入",
+        "example": "Please join our club.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "magazine",
+        "ipa": "/ˌmæɡəˈziːn/",
+        "chinese": "杂志",
+        "example": "I read this magazine every week.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "member",
+        "ipa": "/ˈmembə(r)/",
+        "chinese": "成员",
+        "example": "He is a member of the team.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "MP3 player",
+        "ipa": "/em piː θriː ˈpleɪə(r)/",
+        "chinese": "MP3播放器",
+        "example": "I listen to music on my MP3 player.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "museum",
+        "ipa": "/mjuˈziːəm/",
+        "chinese": "博物馆",
+        "example": "We visited the museum yesterday.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "music",
+        "ipa": "/ˈmjuːzɪk/",
+        "chinese": "音乐",
+        "example": "I love pop music.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "musician",
+        "ipa": "/mjuˈzɪʃn/",
+        "chinese": "音乐家",
+        "example": "She is a famous musician.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "paint",
+        "ipa": "/peɪnt/",
+        "chinese": "油漆;画画",
+        "example": "I like to paint landscapes.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "park",
+        "ipa": "/pɑːk/",
+        "chinese": "公园",
+        "example": "We play in the park.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "party",
+        "ipa": "/ˈpɑːti/",
+        "chinese": "派对",
+        "example": "Are you coming to the party?",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "photograph",
+        "ipa": "/ˈfəʊtəɡrɑːf/",
+        "chinese": "照片;摄影",
+        "example": "Take a photograph of us.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "picnic",
+        "ipa": "/ˈpɪknɪk/",
+        "chinese": "野餐",
+        "example": "Let's have a picnic.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "quiz",
+        "ipa": "/kwɪz/",
+        "chinese": "智力游戏",
+        "example": "We had a quiz in class.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "tent",
+        "ipa": "/tent/",
+        "chinese": "帐篷",
+        "example": "We sleep in a tent.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "video game",
+        "ipa": "/ˈvɪdiəʊ ɡeɪm/",
+        "chinese": "视频游戏",
+        "example": "I like playing video games.",
+        "difficultyLevel": 1
+      }
+    ]
+  },
+  {
+    "unitName": "Entertainment and Media (娱乐与媒体)",
+    "description": "KET vocabulary for entertainment, media, and arts",
+    "words": [
+      {
+        "word": "act",
+        "ipa": "/ækt/",
+        "chinese": "表演",
+        "example": "He acts in a play.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "actor",
+        "ipa": "/ˈæktə(r)/",
+        "chinese": "男演员",
+        "example": "The actor is very famous.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "adventure",
+        "ipa": "/ədˈventʃə(r)/",
+        "chinese": "冒险",
+        "example": "I like adventure films.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "advertisement",
+        "ipa": "/ədˈvɜːtɪsmənt/",
+        "chinese": "广告",
+        "example": "I saw an advertisement on TV.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "art",
+        "ipa": "/ɑːt/",
+        "chinese": "艺术;美术",
+        "example": "She studies art at school.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "article",
+        "ipa": "/ˈɑːtɪkl/",
+        "chinese": "文章;报道",
+        "example": "I read an article in the newspaper.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "board game",
+        "ipa": "/bɔːd ɡeɪm/",
+        "chinese": "棋盘游戏",
+        "example": "Let's play a board game.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "book",
+        "ipa": "/bʊk/",
+        "chinese": "书籍",
+        "example": "This book is exciting.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "card",
+        "ipa": "/kɑːd/",
+        "chinese": "卡片",
+        "example": "I send a card to my friend.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "cartoon",
+        "ipa": "/kɑːˈtuːn/",
+        "chinese": "漫画;动画片",
+        "example": "Children love cartoons.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "CD (player)",
+        "ipa": "/ˌsiːˈdiː/",
+        "chinese": "CD(播放器)",
+        "example": "I buy a new CD today.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "chess",
+        "ipa": "/tʃes/",
+        "chinese": "国际象棋",
+        "example": "Do you play chess?",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "cinema",
+        "ipa": "/ˈsɪnəmə/",
+        "chinese": "电影院",
+        "example": "We go to the cinema on Saturdays.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "classical (music)",
+        "ipa": "/ˈklæsɪkl/",
+        "chinese": "古典(音乐)",
+        "example": "I enjoy classical music.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "competition",
+        "ipa": "/ˌkɒmpəˈtɪʃn/",
+        "chinese": "比赛;竞赛",
+        "example": "She won the competition.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "concert",
+        "ipa": "/ˈkɒnsət/",
+        "chinese": "音乐会",
+        "example": "We went to a concert last night.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "dance",
+        "ipa": "/dɑːns/",
+        "chinese": "舞蹈;跳舞",
+        "example": "The dance is beautiful.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "dancer",
+        "ipa": "/ˈdɑːnsə(r)/",
+        "chinese": "舞蹈演员",
+        "example": "She is a great dancer.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "draw",
+        "ipa": "/drɔː/",
+        "chinese": "画",
+        "example": "Can you draw a cat?",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "drawing",
+        "ipa": "/ˈdrɔːɪŋ/",
+        "chinese": "图画",
+        "example": "This drawing is nice.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "disco",
+        "ipa": "/ˈdɪskəʊ/",
+        "chinese": "迪斯科舞厅",
+        "example": "We dance at the disco.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "drum",
+        "ipa": "/drʌm/",
+        "chinese": "鼓",
+        "example": "He plays the drums.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "DVD (player)",
+        "ipa": "/ˌdiːviːˈdiː/",
+        "chinese": "DVD(播放器)",
+        "example": "I watch a DVD every Friday.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "exhibition",
+        "ipa": "/ˌeksɪˈbɪʃn/",
+        "chinese": "展览",
+        "example": "There is an art exhibition.",
+        "difficultyLevel": 3
+      },
+      {
+        "word": "festival",
+        "ipa": "/ˈfestɪvl/",
+        "chinese": "节日;会演",
+        "example": "The film festival is in May.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "film",
+        "ipa": "/fɪlm/",
+        "chinese": "电影;把...拍摄成影片",
+        "example": "This film is very good.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "fun",
+        "ipa": "/fʌn/",
+        "chinese": "乐趣",
+        "example": "We have fun together.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "news",
+        "ipa": "/njuːz/",
+        "chinese": "新闻",
+        "example": "I watch the news every evening.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "MP3 player",
+        "ipa": "/em piː θriː ˈpleɪə(r)/",
+        "chinese": "MP3播放器",
+        "example": "My MP3 player is small.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "museum",
+        "ipa": "/mjuˈziːəm/",
+        "chinese": "博物馆",
+        "example": "The museum is open today.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "music",
+        "ipa": "/ˈmjuːzɪk/",
+        "chinese": "音乐",
+        "example": "Music makes me happy.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "musician",
+        "ipa": "/mjuˈzɪʃn/",
+        "chinese": "音乐家",
+        "example": "The musician plays piano.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "go out",
+        "ipa": "/ɡəʊ aʊt/",
+        "chinese": "(尤指为娱乐而)出门",
+        "example": "We go out for dinner.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "group",
+        "ipa": "/ɡruːp/",
+        "chinese": "组;乐团",
+        "example": "She sings in a group.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "guitar",
+        "ipa": "/ɡɪˈtɑː(r)/",
+        "chinese": "吉他",
+        "example": "I learn to play the guitar.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "hip hop",
+        "ipa": "/hɪp hɒp/",
+        "chinese": "嘻哈舞曲;嘻哈文化",
+        "example": "I like hip hop music.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "instrument",
+        "ipa": "/ˈɪnstrəmənt/",
+        "chinese": "乐器",
+        "example": "The piano is a musical instrument.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "keyboard",
+        "ipa": "/ˈkiːbɔːd/",
+        "chinese": "琴键;键盘",
+        "example": "He plays the keyboard.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "laugh",
+        "ipa": "/lɑːf/",
+        "chinese": "笑;发出声笑",
+        "example": "The joke makes us laugh.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "newspaper",
+        "ipa": "/ˈnjuːzpeɪpə(r)/",
+        "chinese": "报纸",
+        "example": "I read the newspaper daily.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "opera",
+        "ipa": "/ˈɒprə/",
+        "chinese": "歌剧",
+        "example": "Have you seen an opera?",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "paint",
+        "ipa": "/peɪnt/",
+        "chinese": "用颜料画",
+        "example": "She paints pictures.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "painter",
+        "ipa": "/ˈpeɪntə(r)/",
+        "chinese": "画家",
+        "example": "He is a famous painter.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "photograph",
+        "ipa": "/ˈfəʊtəɡrɑːf/",
+        "chinese": "照片;相片",
+        "example": "Take a photograph of the sunset.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "photographer",
+        "ipa": "/fəˈtɒɡrəfə(r)/",
+        "chinese": "摄影师",
+        "example": "The photographer took great photos.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "photography",
+        "ipa": "/fəˈtɒɡrəfi/",
+        "chinese": "摄影",
+        "example": "Photography is my hobby.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "piano",
+        "ipa": "/piˈænəʊ/",
+        "chinese": "钢琴",
+        "example": "She plays the piano well.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "picture",
+        "ipa": "/ˈpɪktʃə(r)/",
+        "chinese": "照片;图画",
+        "example": "This picture is beautiful.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "play",
+        "ipa": "/pleɪ/",
+        "chinese": "游戏;戏剧",
+        "example": "We watch a play at the theatre.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "pop (music)",
+        "ipa": "/pɒp/",
+        "chinese": "流行音乐",
+        "example": "I love pop music.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "practice",
+        "ipa": "/ˈpræktɪs/",
+        "chinese": "实践;练习",
+        "example": "I practice piano every day.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "practise",
+        "ipa": "/ˈpræktɪs/",
+        "chinese": "练习;训练",
+        "example": "You must practise more.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "programme",
+        "ipa": "/ˈprəʊɡræm/",
+        "chinese": "节目",
+        "example": "This programme is interesting.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "project",
+        "ipa": "/ˈprɒdʒekt/",
+        "chinese": "项目;放映",
+        "example": "Our project is about music.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "radio",
+        "ipa": "/ˈreɪdiəʊ/",
+        "chinese": "收音机",
+        "example": "I listen to the radio.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "read",
+        "ipa": "/riːd/",
+        "chinese": "阅读",
+        "example": "I read books before bed.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "rock (concert)",
+        "ipa": "/rɒk/",
+        "chinese": "摇滚(音乐会)",
+        "example": "I went to a rock concert.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "screen",
+        "ipa": "/skriːn/",
+        "chinese": "屏幕",
+        "example": "The screen is big.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "show",
+        "ipa": "/ʃəʊ/",
+        "chinese": "演出;展览",
+        "example": "The show starts at 7 PM.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "sing",
+        "ipa": "/sɪŋ/",
+        "chinese": "唱歌",
+        "example": "Can you sing this song?",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "singer",
+        "ipa": "/ˈsɪŋə(r)/",
+        "chinese": "歌手",
+        "example": "She is a popular singer.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "song",
+        "ipa": "/sɒŋ/",
+        "chinese": "歌曲",
+        "example": "This song is my favorite.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "television/TV",
+        "ipa": "/ˈtelɪvɪʒn/",
+        "chinese": "电视机",
+        "example": "I watch TV every evening.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "theatre",
+        "ipa": "/ˈθɪətə(r)/",
+        "chinese": "戏院;剧场",
+        "example": "We go to the theatre often.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "ticket",
+        "ipa": "/ˈtɪkɪt/",
+        "chinese": "票",
+        "example": "I need a ticket for the concert.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "video game",
+        "ipa": "/ˈvɪdiəʊ ɡeɪm/",
+        "chinese": "电子游戏",
+        "example": "He plays video games a lot.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "watch",
+        "ipa": "/wɒtʃ/",
+        "chinese": "观看",
+        "example": "We watch a film together.",
+        "difficultyLevel": 1
+      }
+    ]
+  },
+  {
+    "unitName": "Sport (运动)",
+    "description": "KET vocabulary for sports and physical activities",
+    "words": [
+      {
+        "word": "ball",
+        "ipa": "/bɔːl/",
+        "chinese": "球",
+        "example": "Kick the ball to me.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "badminton",
+        "ipa": "/ˈbædmɪntən/",
+        "chinese": "羽毛球",
+        "example": "I play badminton on Sundays.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "baseball",
+        "ipa": "/ˈbeɪsbɔːl/",
+        "chinese": "棒球",
+        "example": "Baseball is popular in America.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "basketball",
+        "ipa": "/ˈbɑːskɪtbɔːl/",
+        "chinese": "篮球",
+        "example": "He plays basketball well.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "bat",
+        "ipa": "/bæt/",
+        "chinese": "球拍",
+        "example": "I need a new bat.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "bathing suit",
+        "ipa": "/ˈbeɪðɪŋ suːt/",
+        "chinese": "泳衣",
+        "example": "I wear my bathing suit to swim.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "beach",
+        "ipa": "/biːtʃ/",
+        "chinese": "沙滩",
+        "example": "We play volleyball on the beach.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "bicycle",
+        "ipa": "/ˈbaɪsɪkl/",
+        "chinese": "自行车",
+        "example": "I ride my bicycle to school.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "bike",
+        "ipa": "/baɪk/",
+        "chinese": "自行车",
+        "example": "My bike is blue.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "boat",
+        "ipa": "/bəʊt/",
+        "chinese": "船",
+        "example": "We go on a boat trip.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "catch",
+        "ipa": "/kætʃ/",
+        "chinese": "接住",
+        "example": "Catch the ball!",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "climb",
+        "ipa": "/klaɪm/",
+        "chinese": "爬",
+        "example": "We climb the mountain.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "club",
+        "ipa": "/klʌb/",
+        "chinese": "俱乐部",
+        "example": "I join a sports club.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "coach",
+        "ipa": "/kəʊtʃ/",
+        "chinese": "教练",
+        "example": "Our coach is strict.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "competition",
+        "ipa": "/ˌkɒmpəˈtɪʃn/",
+        "chinese": "比赛",
+        "example": "We win the competition.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "cricket",
+        "ipa": "/ˈkrɪkɪt/",
+        "chinese": "板球",
+        "example": "Cricket is popular in England.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "cycling",
+        "ipa": "/ˈsaɪklɪŋ/",
+        "chinese": "骑自行车运动",
+        "example": "Cycling keeps me fit.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "enter (a competition)",
+        "ipa": "/ˈentə(r)/",
+        "chinese": "报名参加(比赛)",
+        "example": "I enter the race.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "fishing",
+        "ipa": "/ˈfɪʃɪŋ/",
+        "chinese": "钓鱼",
+        "example": "My dad likes fishing.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "football",
+        "ipa": "/ˈfʊtbɔːl/",
+        "chinese": "足球",
+        "example": "Football is my favorite sport.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "football player",
+        "ipa": "/ˈfʊtbɔːl pleɪə(r)/",
+        "chinese": "足球运动员",
+        "example": "He wants to be a football player.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "game",
+        "ipa": "/ɡeɪm/",
+        "chinese": "游戏",
+        "example": "Let's play a game.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "goal",
+        "ipa": "/ɡəʊl/",
+        "chinese": "目标;球门",
+        "example": "He scores a goal!",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "golf",
+        "ipa": "/ɡɒlf/",
+        "chinese": "高尔夫",
+        "example": "Golf is an expensive sport.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "hockey",
+        "ipa": "/ˈhɒki/",
+        "chinese": "曲棍球",
+        "example": "We play hockey on ice.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "kit",
+        "ipa": "/kɪt/",
+        "chinese": "全套装备",
+        "example": "I have a football kit.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "luck",
+        "ipa": "/lʌk/",
+        "chinese": "运气",
+        "example": "Good luck!",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "member",
+        "ipa": "/ˈmembə(r)/",
+        "chinese": "成员",
+        "example": "I am a member of the team.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "play",
+        "ipa": "/pleɪ/",
+        "chinese": "踢(球)",
+        "example": "We play football after school.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "player",
+        "ipa": "/ˈpleɪə(r)/",
+        "chinese": "运动员",
+        "example": "He is a good player.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "pool",
+        "ipa": "/puːl/",
+        "chinese": "池塘",
+        "example": "There is a pool in the park.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "practice",
+        "ipa": "/ˈpræktɪs/",
+        "chinese": "练习",
+        "example": "I practice every day.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "practise",
+        "ipa": "/ˈpræktɪs/",
+        "chinese": "练习",
+        "example": "You must practise hard.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "prize",
+        "ipa": "/praɪz/",
+        "chinese": "奖品",
+        "example": "She wins a prize.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "race",
+        "ipa": "/reɪs/",
+        "chinese": "速度竞赛",
+        "example": "Who wins the race?",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "racket",
+        "ipa": "/ˈrækɪt/",
+        "chinese": "球拍",
+        "example": "I need a tennis racket.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "rest",
+        "ipa": "/rest/",
+        "chinese": "休息",
+        "example": "I need to rest after running.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "ride",
+        "ipa": "/raɪd/",
+        "chinese": "骑;乘坐",
+        "example": "I ride my bike to school.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "riding",
+        "ipa": "/ˈraɪdɪŋ/",
+        "chinese": "骑行",
+        "example": "Horse riding is fun.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "rugby",
+        "ipa": "/ˈrʌɡbi/",
+        "chinese": "橄榄球",
+        "example": "Rugby is a tough sport.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "run",
+        "ipa": "/rʌn/",
+        "chinese": "跑步",
+        "example": "I run every morning.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "sailing",
+        "ipa": "/ˈseɪlɪŋ/",
+        "chinese": "帆船运动",
+        "example": "Sailing is exciting.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "sea",
+        "ipa": "/siː/",
+        "chinese": "海",
+        "example": "We swim in the sea.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "skate",
+        "ipa": "/skeɪt/",
+        "chinese": "滑冰",
+        "example": "I can skate on ice.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "skateboard",
+        "ipa": "/ˈskeɪtbɔːd/",
+        "chinese": "滑板",
+        "example": "He rides a skateboard.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "ski",
+        "ipa": "/skiː/",
+        "chinese": "滑雪",
+        "example": "We ski in winter.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "snowboard",
+        "ipa": "/ˈsnəʊsbɔːd/",
+        "chinese": "滑雪板",
+        "example": "Snowboarding is cool.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "snowboarding",
+        "ipa": "/ˈsnəʊsbɔːdɪŋ/",
+        "chinese": "滑板滑雪运动",
+        "example": "I like snowboarding.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "soccer",
+        "ipa": "/ˈsɒkə(r)/",
+        "chinese": "足球",
+        "example": "Soccer is popular worldwide.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "sport(s)",
+        "ipa": "/spɔːt/",
+        "chinese": "运动",
+        "example": "I love sports.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "sports centre",
+        "ipa": "/spɔːts ˈsentə(r)/",
+        "chinese": "运动中心",
+        "example": "We go to the sports centre.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "stadium",
+        "ipa": "/ˈsteɪdiəm/",
+        "chinese": "体育场",
+        "example": "The stadium is huge.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "surf",
+        "ipa": "/sɜːf/",
+        "chinese": "冲浪",
+        "example": "I surf in summer.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "surfboard",
+        "ipa": "/ˈsɜːfbɔːd/",
+        "chinese": "冲浪板",
+        "example": "He has a new surfboard.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "surfboarding",
+        "ipa": "/ˈsɜːfbɔːdɪŋ/",
+        "chinese": "冲浪运动",
+        "example": "Surfboarding is my hobby.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "swim",
+        "ipa": "/swɪm/",
+        "chinese": "游泳",
+        "example": "I can swim well.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "swimming",
+        "ipa": "/ˈswɪmɪŋ/",
+        "chinese": "游泳",
+        "example": "Swimming is good for health.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "swimming costume",
+        "ipa": "/ˈswɪmɪŋ ˈkɒstjuːm/",
+        "chinese": "泳衣",
+        "example": "I wear a swimming costume.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "swimming pool",
+        "ipa": "/ˈswɪmɪŋ puːl/",
+        "chinese": "泳池",
+        "example": "The swimming pool is big.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "swimsuit",
+        "ipa": "/ˈswɪmsuːt/",
+        "chinese": "泳衣",
+        "example": "My swimsuit is pink.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "table tennis",
+        "ipa": "/ˈteɪbl tenɪs/",
+        "chinese": "乒乓球",
+        "example": "Let's play table tennis.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "team",
+        "ipa": "/tiːm/",
+        "chinese": "队",
+        "example": "Our team is the best.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "tennis",
+        "ipa": "/ˈtenɪs/",
+        "chinese": "网球",
+        "example": "I play tennis on weekends.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "tennis player",
+        "ipa": "/ˈtenɪs pleɪə(r)/",
+        "chinese": "网球运动员",
+        "example": "She is a famous tennis player.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "throw",
+        "ipa": "/θrəʊ/",
+        "chinese": "投",
+        "example": "Throw the ball to me.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "ticket",
+        "ipa": "/ˈtɪkɪt/",
+        "chinese": "票",
+        "example": "I buy a ticket for the match.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "tired",
+        "ipa": "/ˈtaɪəd/",
+        "chinese": "疲倦的",
+        "example": "I feel tired after exercise.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "trainers",
+        "ipa": "/ˈtreɪnəz/",
+        "chinese": "运动鞋",
+        "example": "I wear trainers for running.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "versus",
+        "ipa": "/ˈvɜːsəs/",
+        "chinese": "对抗;与...相对",
+        "example": "It's Team A versus Team B.",
+        "difficultyLevel": 3
+      },
+      {
+        "word": "volleyball",
+        "ipa": "/ˈvɒlibɔːl/",
+        "chinese": "排球",
+        "example": "We play volleyball at school.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "walk",
+        "ipa": "/wɔːk/",
+        "chinese": "走",
+        "example": "I walk to school every day.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "watch",
+        "ipa": "/wɒtʃ/",
+        "chinese": "观看",
+        "example": "We watch the match on TV.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "win",
+        "ipa": "/wɪn/",
+        "chinese": "贏",
+        "example": "Our team wins the game.",
+        "difficultyLevel": 1
+      },
+      {
+        "word": "windsurfing",
+        "ipa": "/ˈwɪndsɜːfɪŋ/",
+        "chinese": "帆板运动",
+        "example": "Windsurfing is difficult.",
+        "difficultyLevel": 2
+      },
+      {
+        "word": "winner",
+        "ipa": "/ˈwɪnə(r)/",
+        "chinese": "获胜者",
+        "example": "She is the winner.",
+        "difficultyLevel": 1
+      }
+    ]
+  }
+]

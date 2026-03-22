@@ -74,9 +74,11 @@ export interface UploadHistory {
  * 上传请求
  */
 export interface UploadRequest {
-  /** 单元名称 */
-  unitName: string;
-  /** 单元描述（可选） */
+  /** 现有单元ID（追加到现有单元时使用） */
+  unitId?: string;
+  /** 新单元名称（创建新单元时使用） */
+  unitName?: string;
+  /** 单元描述（可选，创建新单元时使用） */
   unitDescription?: string;
   /** 上传方式 */
   method: UploadMethod;
@@ -96,6 +98,10 @@ export interface UploadResponse {
   unitId?: string;
   /** 添加的单词数量 */
   wordCount?: number;
+  /** 单元中的总单词数（追加模式） */
+  totalWords?: number;
+  /** 上传模式：create（创建新单元）或 append（追加到现有单元） */
+  mode?: 'create' | 'append';
   /** 错误信息 */
   error?: string;
   /** 被拒绝的单词（如重复等） */
